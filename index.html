@@ -55,6 +55,9 @@ html,body{margin:0;height:100%;background:#000;overflow:hidden;color:var(--chalk
 #chap.on .t{transform:none}#chap.on .rule{width:180px}
 .lbx{position:absolute;left:0;right:0;height:0;background:#000;z-index:5;pointer-events:none}
 #lbT{top:0}#lbB{bottom:0}
+.cap{position:absolute;left:0;right:0;bottom:92px;text-align:center;font:500 30px Barlow,Arial;color:#e8ecef;text-shadow:0 2px 16px #000}
+.dt{border-collapse:collapse;font:500 17px Barlow,Arial;width:100%}.dt th{font-weight:500;color:#8a97a3;text-align:right;padding:2px 6px;font-size:14px}.dt td{text-align:right;padding:3px 6px;border-top:1px solid rgba(255,255,255,.07)}.dt td:first-child{text-align:left;font-weight:700}
+#fade{position:absolute;inset:0;background:#05080b;opacity:0;pointer-events:none;z-index:5}
 #notes{position:fixed;left:0;right:0;bottom:0;max-height:34vh;overflow:auto;background:rgba(6,9,12,.95);color:#e8ebe6;font:17px/1.5 Barlow,Arial,sans-serif;padding:16px 28px 20px;border-top:1px solid #2a3642;display:none;z-index:20}
 #notes.show{display:block}#notes small{color:#8a97a3;display:block;margin-bottom:6px;font-size:13px}
 #help{position:fixed;right:14px;top:10px;font:13px Barlow,Arial;color:#6d7a86;z-index:21;opacity:0;transition:opacity .5s;pointer-events:none}
@@ -78,17 +81,18 @@ body:hover #help{opacity:.9}
  </div>
  <div class="panel" data-s="2"><div class="head"><h1>2026: from the lowest close since the IPO to +53%</h1><div class="sub">The track is the daily share price (CHF). Height = price.</div></div>
   <div class="txt" data-b="3" style="left:98px;top:214px;font-size:22px"><b class="green">Stadler +53% in 2026 · Swiss market +17%</b></div></div>
- <div class="panel" data-s="3"><div class="head"><h1>Investors paid for proof, not for more profit</h1><div class="sub">Share price = expected profit per share 2027 × the multiple investors pay. The block is the price.</div></div>
-  <div class="card" style="left:1010px;top:250px;width:500px">
-   <div class="txt" data-b="0" style="position:relative"><b class="cond" style="font-size:28px">17 Mar 2026: CHF 18.00</b><br><span class="dim">2.26 expected EPS × 8.0x</span></div>
-   <div class="txt" data-b="1" style="position:relative;margin-top:18px"><b class="cond red" style="font-size:28px">Profit forecasts −8%: −CHF 1.43</b><br><span class="dim">EPS 2027 cut from 2.26 to 2.08</span></div>
-   <div class="txt" data-b="2" style="position:relative;margin-top:18px"><b class="cond green" style="font-size:28px">Multiple 8.0x to 14.8x: +CHF 14.31</b><br><span class="dim">investors pay almost twice as much per franc of profit</span></div>
-   <div class="txt" data-b="3" style="position:relative;margin-top:18px"><b>Profits were already forecast. The H1 results made investors believe them.</b></div>
-  </div></div>
- <div class="panel" data-s="4"><div class="head"><h1 id="depotTitle">2021–25: Stadler built a third more trains, but delivered no more</h1><div class="sub">One car = CHF 0.2bn. White = delivered and booked as revenue. Amber = built, waiting in the depot.</div></div>
-  <div style="position:absolute;right:96px;top:200px;text-align:right"><div class="dim" id="mYear" style="font:500 20px Barlow">2021</div><div class="big" id="mBig">6.2%</div><div class="dim" style="font:500 20px Barlow">EBIT margin</div></div>
-  <div class="card" data-b="1" data-out="2" style="right:96px;top:470px;width:440px"><div class="txt" style="position:relative">Output <b>+32%</b>, revenue <b>+1%</b> (2021 to 2025)<br>Administration costs <b class="red">+65%</b>: CHF 93m to 153m<br><span class="dim">Costs are paid now, revenue comes on delivery</span></div></div>
-  <div class="card" data-b="3" style="right:96px;top:470px;width:440px"><div class="txt" style="position:relative">Deliveries catch up with production<br>Revenue CHF 5.1bn to 6.4bn<br><span class="dim">2031 margin: 5.9% downside, 6.7% upside</span></div></div></div>
+ <div class="panel" data-s="3"><div class="head"><h1>Investors paid for proof, not for more profit</h1><div class="sub">Share price = profit per share expected for 2027 × what investors pay for each franc of it. One coin = CHF 1.</div></div>
+  <div class="cap" data-b="0" data-out="1">17 March 2026: <b>2.26</b> × <b>8.0x</b> = <b>CHF 18.00</b></div>
+  <div class="cap" data-b="1" data-out="2"><b class="red">Profit forecast cut by 8%</b>, from 2.26 to 2.08: <b class="red">−CHF 1.43</b></div>
+  <div class="cap" data-b="2" data-out="3"><b class="green">Multiple almost doubles</b>, from 8.0x to 14.8x: <b class="green">+CHF 14.31</b></div>
+  <div class="cap" data-b="3">Profits were already forecast. <b>The H1 results made investors believe them.</b></div></div>
+ <div class="panel" data-s="4"><div class="head"><h1 id="depotTitle">2021–25: Stadler built a third more trains, but delivered no more</h1><div class="sub">Each row is one year leaving the assembly hall. One car = CHF 0.25bn built. Silver = delivered and booked as revenue. Amber = built, still waiting.</div></div>
+  <div style="position:absolute;right:96px;top:170px;text-align:right"><div class="dim" id="mYear" style="font:500 20px Barlow">2021</div><div class="big" id="mBig">6.2%</div><div class="dim" style="font:500 20px Barlow">EBIT margin</div></div>
+  <div class="card" style="right:96px;top:372px;width:330px;padding:14px 18px"><div id="depotTbl"></div></div>
+  <div class="cap" data-b="0" data-out="1">Every year Stadler built more, but more trains stayed at the factory</div>
+  <div class="cap" data-b="1" data-out="2"><b class="amber">2025: CHF 1.3bn built, not delivered.</b> Costs are paid now, revenue comes on delivery: <b class="red">margin 6.2% to 4.4%</b></div>
+  <div class="cap" data-b="2" data-out="3">2026–31: the backlog leaves, <b>deliveries catch up with production</b></div>
+  <div class="cap" data-b="3">Margin back to <b class="green">6.1% by 2031</b>, the bottom of the 6–8% target <span class="dim">(downside 5.9%, upside 6.7%)</span></div></div>
  <div class="panel" data-s="5"><div class="head"><h1 id="cashTitle">Profit is booked on delivery. Cash arrives at the order.</h1><div class="sub" id="cashSub">One train, three moments</div></div>
   <div class="txt" data-b="1" data-out="2" style="left:98px;top:800px">Over 2017–25, operating cash = <b>1.06× profit</b>: it arrives, just years later</div>
   <div class="txt" data-b="3" style="left:98px;top:236px"><b class="amber">Main risk: fewer down-payments would tie up about CHF 324m</b></div></div>
@@ -108,7 +112,7 @@ body:hover #help{opacity:.9}
  <div class="panel" data-s="11"></div>
  <div class="panel" data-s="12" data-light="1"><div id="flapmini"></div></div>
 </div>
-<div class="lbx" id="lbT"></div><div class="lbx" id="lbB"></div><div id="chap"><div class="n"></div><div class="t"></div><div class="q"></div><div class="rule"></div></div><div id="labels"></div>
+<div id="fade"></div><div class="lbx" id="lbT"></div><div class="lbx" id="lbB"></div><div id="chap"><div class="n"></div><div class="t"></div><div class="q"></div><div class="rule"></div></div><div id="labels"></div>
 <div id="readout"><div class="v" id="roV">20.20</div><div class="d" id="roD">30 Dec 2025</div></div>
 <div id="hud"><div id="who"></div><div id="dots"></div></div>
 <div id="fail">This presentation needs WebGL. Please open it in a recent Chrome, Edge, Firefox or Safari.</div>
@@ -1266,62 +1270,158 @@ S.push({o:O(2),who:'Sofia · share price',beats:4,arrive:{p:new V(O(2)-70,26,95)
   if(b===3){follow(vChase(),.035);vRide(220,5200).then(()=>{if(cur.s===2&&cur.b===3)poseTo(vWide[0],vWide[1],3200)})}},
  leave(){$('readout').style.opacity=0}});
 
-/* ---------- 3 trust block ---------- */
-const AO=new V(O(3)-7,1,-6);boxM(36,1,24,M.concrete,O(3),0.5,-4);
-const unit=new T.BoxGeometry(1,1,1);unit.translate(.5,.5,.5);const unitE=new T.EdgesGeometry(unit);
-function block(mat,edgeCol=0xeef0ea){const g=new T.Group();const m=new T.Mesh(unit,mat);const e=new T.LineSegments(unitE,new T.LineBasicMaterial({color:edgeCol,transparent:true,opacity:.85}));g.add(m,e);g.position.copy(AO);scene.add(g);return g}
-const glassM=new T.MeshStandardMaterial({color:0x223241,metalness:.35,roughness:.22,transparent:true,opacity:.93});
-const sliceM=new T.MeshStandardMaterial({color:0x223241,metalness:.35,roughness:.22,emissive:0xe5463a,emissiveIntensity:0,transparent:true,opacity:.93});
-const greenM=new T.MeshStandardMaterial({color:0x1f9c66,emissive:0x2fd08a,emissiveIntensity:.55,metalness:.2,roughness:.3,transparent:true,opacity:.95});
-const KX=4,KY=1.1,D=6;
-const bMain=block(glassM),bSlice=block(sliceM,0xff7a6e),bGreen=block(greenM,0xa6ffd5);
-bMain.scale.set(2.08*KX,7.96*KY,D);bSlice.position.set(AO.x+2.08*KX,AO.y,AO.z);bSlice.scale.set(0.18*KX,7.96*KY,D);bGreen.position.set(AO.x,AO.y+7.96*KY,AO.z);bGreen.scale.set(2.08*KX,0.001,D);
-const aS={pe:7.96,eps:2.26,fall:0,green:0};
-const aPrice=label(3,'',new V(),{b:0});aPrice.fn=()=>new V(AO.x+aS.eps*KX/2,AO.y+aS.pe*KY*0.55,AO.z+D);
-const aEps=label(3,'',new V(),{b:0});aEps.fn=()=>new V(AO.x+aS.eps*KX/2,AO.y-0.2,AO.z+D+1.5);
-const aPe=label(3,'',new V(),{b:0,cls:'r'});aPe.fn=()=>new V(AO.x-0.6,AO.y+aS.pe*KY,AO.z+D);
-const aRem=label(3,'<span class="red cond" style="font-size:30px">−1.43</span>',new V(),{b:1});aRem.fn=()=>bSlice.position.clone().add(new V(0.4,8,D+1));
-const aAdd=label(3,'<span class="green cond" style="font-size:40px">+14.31</span>',new V(),{b:2});aAdd.fn=()=>new V(AO.x+2.08*KX/2,AO.y+7.96*KY+aS.green*(14.846-7.96)*KY*0.55,AO.z+D);
-function aDraw(){const p=aS.eps*aS.pe;aPrice.el.innerHTML=`<span class="cond" style="font-size:52px">CHF ${p.toFixed(2)}</span>`;aEps.el.innerHTML=`EPS 2027: ${aS.eps.toFixed(2)}`;aPe.el.innerHTML=`P/E ${aS.pe.toFixed(1)}x`;
- const f=aS.fall;bSlice.visible=f<0.999;sliceM.emissiveIntensity=Math.min(1,f*4)*1.2;sliceM.color.setHex(f>0.02?0x7a1d16:0x223241);bSlice.position.set(AO.x+2.08*KX+Math.max(0,f-.25)*3,AO.y+Math.max(0,f-.45)*-14*(f-.45),AO.z+Math.min(f,.4)*12);bSlice.rotation.set(Math.max(0,f-.4)*1.2,0,-Math.max(0,f-.45)*2.2);sliceM.opacity=.93*(1-Math.max(0,f-.8)*5);
- bGreen.scale.y=Math.max(0.001,aS.green*(14.846-7.96)*KY);}
-const aStates=[{pe:7.96,eps:2.26,fall:0,green:0},{pe:7.96,eps:2.08,fall:1,green:0},{pe:14.846,eps:2.08,fall:1,green:1},{pe:14.846,eps:2.08,fall:1,green:1}];
-const aCams=[[new V(O(3)-20,13,30),new V(O(3)+6,7,-3)],[new V(O(3)+16,8,22),new V(O(3)+5,5.5,-3)],[new V(O(3)-14,3,27),new V(O(3)+4,12,-3)],[new V(O(3)-24,15,36),new V(O(3)+7,9.5,-3)]];
-S.push({o:O(3),who:'Sofia · expectations',beats:4,arrive:{p:new V(O(3)-40,16,46),t:new V(O(3)+4,7,-3)},
- notes:['Sofia: this block is the share price. Its width is the profit per share analysts expect for 2027, its height the multiple investors pay for it. On 17 March: 2.26 times 8.0, CHF 18.','Analysts actually cut their 2027 forecast by 8 percent, to 2.08. That slice of value falls away: minus CHF 1.43 per share.','But the multiple almost doubled, from 8.0x to 14.8x. That is the green block: plus CHF 14.31.','So the rally is not about more profit. Profits were already forecast; the H1 results made investors believe them. Source: LSEG I/B/E/S consensus.'],
- reset(){Object.assign(aS,aStates[0]);aDraw()},
- enter(b,inst){const s={...aS},t=aStates[b];const c=aCams[b];
-  if(inst){Object.assign(aS,t);aDraw();setCam(c[0],c[1]);return}
-  poseTo(c[0],c[1],2600);if(b===1){anim(900,k=>{aS.eps=s.eps+(t.eps-s.eps)*k;aDraw()});anim(2600,k=>{aS.fall=k;aDraw()},{delay:400,e:lin})}
-  else anim(2600,k=>{for(const q in t)aS[q]=s[q]+(t[q]-s[q])*k;aDraw()},{delay:b===2?500:0})}});
+/* ---------- 3 trust: EPS x P/E = price ---------- */
+const X3=O(3);
+const envCube=(()=>{const f=(top)=>cvs(128,128,g=>{const gr=g.createLinearGradient(0,0,0,128);gr.addColorStop(0,top?'#f4f7fa':'#8aa0b4');gr.addColorStop(.5,'#3a4a58');gr.addColorStop(1,'#0a0e12');g.fillStyle=gr;g.fillRect(0,0,128,128);g.fillStyle='rgba(255,240,210,.9)';g.fillRect(20,30,30,14);g.fillRect(80,22,22,10)});const ct=new T.CubeTexture([f(),f(),f(true),cvs(8,8,g=>{g.fillStyle='#06090c';g.fillRect(0,0,8,8)}),f(),f()]);ct.needsUpdate=true;const pm=new T.PMREMGenerator(renderer);return pm.fromCubemap(ct).texture})();
+{const stM=new T.MeshStandardMaterial({color:0x10161c,metalness:.6,roughness:.28});scene.add(boxM(46,0.9,26,stM,X3-3,0.46,-5));
+ 
+ for(let i=0;i<3;i++){const s=glow(0xbfe9ff,30,.10);s.position.set(X3-18+i*15,16,-14);scene.add(s)}}
+// gauges
+function dialTex(title,sub,min,max,step,fmt){return new T.CanvasTexture(cvs(1024,1024,g=>{const c=512;const gr=g.createRadialGradient(c,c,40,c,c,500);gr.addColorStop(0,'#1d2731');gr.addColorStop(1,'#0b1015');g.fillStyle=gr;g.beginPath();g.arc(c,c,505,0,7);g.fill();
+ const a0=(-90-130)*Math.PI/180,a1=(-90+130)*Math.PI/180;g.lineWidth=10;g.strokeStyle='#33414d';g.beginPath();g.arc(c,c,420,a0,a1);g.stroke();
+ const n=Math.round((max-min)/step);for(let i=0;i<=n;i++){const v=min+i*step,f=i/n,a=a0+f*(a1-a0),maj=i%2===0;g.strokeStyle=maj?'#e8ecef':'#7c8a96';g.lineWidth=maj?8:4;g.beginPath();g.moveTo(c+Math.cos(a)*(maj?370:390),c+Math.sin(a)*(maj?370:390));g.lineTo(c+Math.cos(a)*432,c+Math.sin(a)*432);g.stroke();
+  if(maj){g.fillStyle='#dfe5ea';g.font='600 62px Barlow, Arial';g.textAlign='center';g.textBaseline='middle';g.fillText(fmt(v),c+Math.cos(a)*305,c+Math.sin(a)*305)}}
+ g.fillStyle='#9fb0bd';g.font='600 40px Barlow, Arial';g.textAlign='center';g.fillText(title,c,c+250);g.fillStyle='#6f7f8c';g.font='500 32px Barlow, Arial';g.fillText(sub,c,c+300)}))}
+function gauge(x,y,z,title,sub,min,max,step,fmt,col){const g=new T.Group();g.position.set(x,y,z);
+ const face=new T.Mesh(new T.CircleGeometry(3.3,96),new T.MeshBasicMaterial({map:dialTex(title,sub,min,max,step,fmt)}));face.position.z=0.4;g.add(face);
+ const glass=new T.Mesh(new T.CircleGeometry(3.3,96),new T.MeshStandardMaterial({color:0xffffff,transparent:true,opacity:.06,metalness:1,roughness:.05}));glass.position.z=0.58;
+ const bez=new T.Mesh(new T.TorusGeometry(3.38,0.2,20,96),new T.MeshStandardMaterial({color:0xb8c2ca,metalness:.95,roughness:.22,envMap:envCube}));bez.position.z=0.4;g.add(bez);
+ const back=new T.Mesh(new T.CylinderGeometry(3.45,3.45,0.5,96),new T.MeshStandardMaterial({color:0x1a2129,metalness:.7,roughness:.4}));back.rotation.x=Math.PI/2;g.add(back);
+ const ring=new T.Mesh(new T.TorusGeometry(3.62,0.035,8,128),new T.MeshBasicMaterial({color:col}));ring.position.z=0.1;g.add(ring);
+ const piv=new T.Group();piv.position.z=0.5;g.add(piv);const ng=new T.BoxGeometry(0.16,2.95,0.06);ng.translate(0,1.2,0);piv.add(new T.Mesh(ng,new T.MeshBasicMaterial({color:col})));
+ const ghost=new T.Group();ghost.position.z=0.46;g.add(ghost);const gg=new T.BoxGeometry(0.08,2.9,0.03);gg.translate(0,1.2,0);const gm=new T.MeshBasicMaterial({color:0x8896a3,transparent:true,opacity:0});ghost.add(new T.Mesh(gg,gm));
+ const cap=new T.Mesh(new T.CylinderGeometry(0.34,0.34,0.3,32),new T.MeshStandardMaterial({color:0xd7dde2,metalness:.9,roughness:.2}));cap.rotation.x=Math.PI/2;cap.position.z=0.6;g.add(cap);
+ scene.add(boxM(0.36,y-0.9,0.36,new T.MeshStandardMaterial({color:0x2a333c,metalness:.8,roughness:.35}),x,0.9+(y-0.9)/2-1.6,z-0.4));
+ const glw=glow(col,9,0);glw.position.set(0,0,0.6);g.add(glw);
+ g.scale.setScalar(1.25);scene.add(g);const ang=v=>(130-(v-min)/(max-min)*260)*Math.PI/180;
+ return{g,piv,ghost,gm,glw,set(v){piv.rotation.z=ang(v)},setGhost(v,o){ghost.rotation.z=ang(v);gm.opacity=o}}}
+const gEPS=gauge(X3-17,6.4,-6,'PROFIT PER SHARE 2027','analyst forecast (EPS), CHF',1.8,2.6,0.05,v=>v.toFixed(1),0xe5463a);
+const gPE=gauge(X3-6.5,6.4,-6,'PRICE PER FRANC OF PROFIT','multiple (P/E)',4,18,1,v=>v.toFixed(0)+'x',0x3ccf8e);
+function opPlate(txt,x){const m=new T.Mesh(new T.PlaneGeometry(2.4,2.4),new T.MeshBasicMaterial({map:new T.CanvasTexture(cvs(256,256,g=>{g.fillStyle='#eef0ea';g.font='300 210px Barlow, Arial';g.textAlign='center';g.textBaseline='middle';g.fillText(txt,128,138)})),transparent:true}));m.position.set(x,6.4,-5.6);scene.add(m);return m}
+opPlate('×',X3-11.75);opPlate('=',X3-0.9);
+const tEPS=label(3,'',new V(X3-17,1.35,-4.6),{b:0}),tPE=label(3,'',new V(X3-6.5,1.35,-4.6),{b:0});
+// coins
+const coinFace=new T.CanvasTexture(cvs(512,512,g=>{const gr=g.createRadialGradient(256,230,30,256,256,256);gr.addColorStop(0,'#ffe9a8');gr.addColorStop(.7,'#d9a93f');gr.addColorStop(1,'#a8781f');g.fillStyle=gr;g.fillRect(0,0,512,512);g.strokeStyle='#8a6018';g.lineWidth=14;g.beginPath();g.arc(256,256,214,0,7);g.stroke();g.lineWidth=4;g.beginPath();g.arc(256,256,186,0,7);g.stroke();
+ for(let i=0;i<22;i++){const a=i/22*Math.PI*2;g.fillStyle='#b88a2a';g.beginPath();g.arc(256+Math.cos(a)*200,256+Math.sin(a)*200,5,0,7);g.fill()}
+ g.fillStyle='#8a6018';g.font='700 190px Barlow, Arial';g.textAlign='center';g.textBaseline='middle';g.fillText('1',256,236);g.font='700 54px Barlow, Arial';g.fillText('CHF',256,350)}));
+const coinEdge=new T.CanvasTexture(cvs(512,32,g=>{g.fillStyle='#c99a35';g.fillRect(0,0,512,32);for(let x=0;x<512;x+=6){g.fillStyle='#8f681f';g.fillRect(x,0,2,32)}}));coinEdge.wrapS=T.RepeatWrapping;coinEdge.repeat.set(8,1);
+const CH=0.42,CR=1.75,NC=34;
 
-/* ---------- 4 depot ---------- */
-boxM(180,0.4,50,M.concrete,O(4),0.2,-16);
-const DZ=k=>-2-k*5.6;for(let k=0;k<6;k++)straightTrack(O(4)-90,O(4)+95,DZ(k),null,0.4);
-for(let x=O(4)-84;x<=O(4)+90;x+=14){[7,-37].forEach(z=>boxM(0.6,15,0.6,M.steel,x,7.5,z));boxM(0.5,0.9,46,M.steel,x,15,-15);boxM(0.25,0.1,40,M.whiteE,x,14.4,-15);const gl=glow(0xfff0d0,14,.25);gl.position.set(x,13.5,-15);scene.add(gl)}
-boxM(180,15,0.6,M.concreteDark,O(4),7.5,-38);
-const NCAR=34,carBody=new T.InstancedMesh(new T.BoxGeometry(3.5,2.4,2.6),new T.MeshStandardMaterial({color:0xffffff,metalness:.3,roughness:.35}),6*NCAR),carWin=new T.InstancedMesh(new T.BoxGeometry(3.0,0.6,2.66),new T.MeshStandardMaterial({color:0x222222,emissive:0xffe2a8,emissiveIntensity:1.1}),6*NCAR);scene.add(carBody,carWin);
-const dPast={y:['2021','2022','2023','2024','2025'],o:[3.8,3.6,3.9,4.2,5.0],r:[3.6,3.8,3.6,3.3,3.7],m:[6.2,5.5,5.1,3.1,4.4]};
-const dFut={y:['2026E','2027E','2028E','2029E','2030E','2031E'],o:[5.4,5.8,6.0,6.2,6.4,6.6],r:[5.1,5.5,5.8,6.0,6.2,6.4],m:[5.5,5.8,5.9,6.0,6.1,6.1]};
-const dSc=new Float32Array(6*NCAR),dCol=[],WHITE=new T.Color(0xdfe5ea),AMBER=new T.Color(0xc98a22);for(let i=0;i<6*NCAR;i++)dCol.push(0);
-const _m=new T.Matrix4(),_q=new T.Quaternion(),_s=new V(),_p=new V();
-function dWrite(){for(let k=0;k<6;k++)for(let i=0;i<NCAR;i++){const id=k*NCAR+i,s=dSc[id];_p.set(O(4)-80+i*3.85,0.4+0.55+1.2*s,DZ(k));_s.set(s,s,s);_m.compose(_p,_q,_s);carBody.setMatrixAt(id,_m);carBody.setColorAt(id,dCol[id]?AMBER:WHITE);_s.set(s*(dCol[id]?0:1),s*(dCol[id]?0:1),s*(dCol[id]?0:1));_p.y=0.4+0.55+1.2*s+0.55*s;_m.compose(_p,_q,_s);carWin.setMatrixAt(id,_m)}carBody.instanceMatrix.needsUpdate=true;carWin.instanceMatrix.needsUpdate=true;if(carBody.instanceColor)carBody.instanceColor.needsUpdate=true}
-function dTarget(d){const t=new Float32Array(6*NCAR),c=[];for(let i=0;i<6*NCAR;i++)c.push(0);d.y.forEach((y,k)=>{const no=Math.round(d.o[k]/0.2),nr=Math.round(d.r[k]/0.2),n=Math.max(no,nr);for(let i=0;i<n;i++){t[k*NCAR+i]=1;c[k*NCAR+i]=i>=nr?1:0}});return{t,c}}
-const dLabsP=dPast.y.map((y,k)=>label(4,y,new V(O(4)-84,1.5,DZ(k)),{b:0,out:2,cls:'r'})),dLabsF=dFut.y.map((y,k)=>label(4,y,new V(O(4)-84,1.5,DZ(k)),{b:2,cls:'r'}));
-label(4,'<span class="dim" style="font-weight:500">depot door</span>',new V(O(4)+92,9,-16),{b:0});
-function setMargin(v,y){$('mBig').textContent=v.toFixed(1)+'%';$('mBig').style.color=v<5?'#e5463a':(v>=6?'#3ccf8e':'#eef0ea');$('mYear').textContent=y}
-function dShow(d,inst,delay0=0){const {t,c}=dTarget(d);if(inst){dSc.set(t);c.forEach((v,i)=>dCol[i]=v);dWrite();setMargin(d.m[d.m.length-1],d.y[d.y.length-1]);return}
- c.forEach((v,i)=>dCol[i]=v);for(let k=0;k<6;k++){anim(1200,p=>{for(let i=0;i<NCAR;i++){const id=k*NCAR+i,local=Math.max(0,Math.min(1,p*1.6-i/NCAR*0.6));dSc[id]=t[id]*easeOut(local)}dWrite()},{delay:delay0+k*420,e:lin});if(k<d.y.length)anim(1,()=>setMargin(d.m[k],d.y[k]),{delay:delay0+k*420+500})}}
-const dCams=[[new V(O(4)+2,64,62),new V(O(4)+12,-4,-15)],[new V(O(4)+8,60,58),new V(O(4)+16,-4,-15)],[new V(O(4)+14,64,62),new V(O(4)+20,-4,-15)],[new V(O(4)+18,60,58),new V(O(4)+22,-4,-15)]];
-S.push({o:O(4),who:'Julien · business model',beats:4,arrive:{p:new V(O(4)-100,30,62),t:new V(O(4)-20,0,-14)},
- notes:['Julien: this is Stadler\'s depot, one row per year, one car per CHF 0.2bn. White cars were delivered and booked as revenue; amber cars were built but are still waiting. From 2021 to 2025 output rose by a third, revenue did not move.','Why the margin fell from 6.2 to 4.4 percent: overheads are paid when incurred, revenue only arrives on delivery. Administration costs rose 65 percent. Gross margin stayed stable around 11 percent.','Forecast 2026 to 2031: deliveries catch up with production. Fewer cars wait, revenue rises from 5.1 to 6.4 billion.','The EBIT margin recovers to 6.1 percent by 2031, the bottom of the 6 to 8 percent target. Downside case 5.9, upside 6.7.'],
- reset(){dSc.fill(0);dWrite();setMargin(6.2,'2021');$('depotTitle').textContent='2021–25: Stadler built a third more trains, but delivered no more'},
- enter(b,inst){const c=dCams[b];inst?setCam(c[0],c[1]):poseTo(c[0],c[1],2800);
+const coinMats=[new T.MeshStandardMaterial({map:coinEdge,metalness:.6,roughness:.32,envMap:envCube,envMapIntensity:2.2,emissive:0x2a1c04,emissiveIntensity:1}),new T.MeshStandardMaterial({map:coinFace,metalness:.55,roughness:.3,envMap:envCube,envMapIntensity:2,emissive:0x2a1c04,emissiveIntensity:1}),new T.MeshStandardMaterial({map:coinFace,metalness:.55,roughness:.3,envMap:envCube})];
+const coins3=new T.InstancedMesh(new T.CylinderGeometry(CR,CR,CH,64),coinMats,NC);coins3.instanceMatrix.setUsage(T.DynamicDrawUsage);scene.add(coins3);
+const SX=X3+6,SZ=-4,SY=0.92;
+const cs=[];for(let i=0;i<NC;i++)cs.push({p:new V(),r:new T.Euler(),h:1,vis:false,col:new T.Color(0xffffff)});
+const GOLD=new T.Color(0xffffff),TRUSTC=new T.Color(0x5fd894),REDC=new T.Color(0xff6a5a);
+const jit=[];for(let i=0;i<NC;i++)jit.push([(Math.random()-.5)*.14,(Math.random()-.5)*.14,Math.random()*6]);
+// layout: 0..17 base (16 = cut to .57, 17 falls), 18 = shaving, 19..33 trust (33 = .31)
+function hOf(i,st){if(i===16)return st>=1?0.57:1;if(i===18)return 0.43;if(i===33)return 0.31;return 1}
+function restY(i,st){let y=SY;const order=[];for(let k=0;k<16;k++)order.push(k);order.push(16);if(st<1){order.push(17)}else order.push(...[19,20,21,22,23,24,25,26,27,28,29,30,31,32,33]);
+ for(const k of order){const h=hOf(k,st)*CH;if(k===i)return y+h/2;y+=h+0.015}if(i===18)return SY+16*(CH+0.015)+0.57*CH+0.015+0.43*CH/2;return y}
+function cWrite(){const m=new T.Matrix4(),q=new T.Quaternion(),s=new V();cs.forEach((c,i)=>{q.setFromEuler(c.r);s.set(1,c.vis?Math.max(.001,c.h):.001,1);if(!c.vis)s.set(.001,.001,.001);m.compose(c.p,q,s);coins3.setMatrixAt(i,m);coins3.setColorAt(i,c.col)});coins3.instanceMatrix.needsUpdate=true;coins3.instanceColor.needsUpdate=true}
+function cPlace(st){cs.forEach((c,i)=>{const base=i<18||i===18,trust=i>=19;c.vis=st<1?(i<18):st<2?(i<17):(i<17||trust);c.h=hOf(i,st);c.col.copy(trust?TRUSTC:GOLD);c.p.set(SX+jit[i][0],restY(i,st),SZ+jit[i][1]);c.r.set(0,jit[i][2],0)});cWrite()}
+const aS3={eps:2.26,pe:7.96,price:18.0};
+const tPrice=label(3,'',new V(),{b:0});tPrice.fn=()=>new V(SX,SY+aS3.price*(CH+0.015)+1.6,SZ);
+function draw3(){gEPS.set(aS3.eps);gPE.set(aS3.pe);tEPS.el.innerHTML=`<span class="cond" style="font-size:40px">${aS3.eps.toFixed(2)}</span>`;tPE.el.innerHTML=`<span class="cond" style="font-size:40px">${aS3.pe.toFixed(1)}x</span>`;tPrice.el.innerHTML=`<span class="cond" style="font-size:46px">CHF ${aS3.price.toFixed(2)}</span>`}
+const brP=label(3,'<span class="cond" style="font-size:26px">16.57</span><small>profit expected</small>',new V(SX+CR+0.6,SY+8.3*(CH+.015),SZ),{b:3,cls:'l'});
+const brT=label(3,'<span class="cond green" style="font-size:26px">+14.31</span><small>trust: a higher multiple</small>',new V(SX+CR+0.6,SY+(16.57+7.15)*(CH+.015),SZ),{b:3,cls:'l'});
+const cut3=label(3,'<span class="cond red" style="font-size:30px">−1.43</span>',new V(SX+CR+1.2,SY+16.8*(CH+.015),SZ),{b:1,out:2,cls:'l'});cut3.hidden=true;
+function dropCoin(i,delay,dur=650,st=2){const c=cs[i],y1=restY(i,st),x1=SX+jit[i][0],z1=SZ+jit[i][1];const sx=x1+(Math.random()-.5)*3,sz=z1+(Math.random()-.5)*3,y0=y1+16+Math.random()*4,rx=(Math.random()-.5)*4,rz=(Math.random()-.5)*4;
+ anim(1,()=>{c.vis=true;c.p.set(sx,y0,sz);cWrite()},{delay});
+ anim(dur,k=>{c.p.set(sx+(x1-sx)*k,y0+(y1-y0)*k,sz+(z1-sz)*k);c.r.set(rx*(1-k),jit[i][2]+k*2,rz*(1-k));cWrite()},{delay,e:easeIn});
+ anim(180,k=>{c.p.y=y1+Math.sin(k*Math.PI)*0.12;cWrite()},{delay:delay+dur});}
+function fallOff(i,delay,dir){const c=cs[i],p0=c.p.clone();c.col.copy(REDC);anim(1300,k=>{const sl=Math.min(1,k*2.2);c.p.set(p0.x+dir*(sl*CR*1.3+Math.max(0,k-.45)*6),p0.y-Math.max(0,k-.35)*Math.max(0,k-.35)*28,p0.z+k*3.5);c.r.set(k*2.6,jit[i][2],-dir*Math.max(0,k-.3)*3.5);if(c.p.y<0.25)c.p.y=0.25;cWrite()},{delay,e:lin})}
+const cams3=[[new V(X3-4,9.5,33),new V(X3-4,6.4,-5)],[new V(X3+15,11,14),new V(X3+6,8,-4)],[new V(X3+14,11,36),new V(X3+1,9.4,-4)],[new V(X3-3,12,40),new V(X3-3,8,-5)]];
+S.push({o:O(3),who:'Sofia · expectations',beats:4,arrive:{p:cams3[0][0].clone(),t:cams3[0][1].clone()},
+ notes:['Sofia: the share price is two things multiplied. Left, the profit per share analysts expect for 2027. Middle, how many francs investors pay for each franc of that profit, the P/E. On 17 March: 2.26 times 8.0, so CHF 18. Each coin is one franc.','After 17 March, analysts actually cut their 2027 forecast by 8 percent, to 2.08. Taken alone, that costs CHF 1.43 per share: the coins fall off.','But the multiple almost doubled, from 8.0x to 14.8x. Same profit, a much higher price for it: plus CHF 14.31. That is where the rally comes from.','So the rally is not more profit. Investors started to believe profits that were already forecast; the H1 results were the proof. Source: LSEG I/B/E/S consensus.'],
+ reset(){Object.assign(aS3,{eps:2.26,pe:7.96,price:18});cPlace(0);cs.forEach(c=>c.vis=false);cWrite();gEPS.setGhost(2.26,0);gPE.setGhost(7.96,0);gEPS.glw.material.opacity=0;gPE.glw.material.opacity=0;cut3.hidden=true;draw3()},
+ enter(b,inst){const c=cams3[b];
+  if(inst){const st=[{eps:2.26,pe:7.96,price:18},{eps:2.08,pe:7.96,price:16.57},{eps:2.08,pe:14.846,price:30.88},{eps:2.08,pe:14.846,price:30.88}][b];Object.assign(aS3,st);cPlace(Math.min(b,2));gEPS.setGhost(2.26,b>=1?.7:0);gPE.setGhost(7.96,b>=2?.7:0);cut3.hidden=b!==1;draw3();setCam(c[0],c[1]);return}
+  if(b===0){cPlace(0);for(let i=0;i<18;i++){cs[i].vis=false}cWrite();for(let i=0;i<18;i++)dropCoin(i,900+i*95,520,0);poseTo(c[0],c[1],2400)}
+  if(b===1){poseTo(new V(X3-12,7.4,7),new V(X3-17,6.4,-6),1500);gEPS.setGhost(2.26,.7);
+   anim(500,k=>gEPS.glw.material.opacity=k*.5,{delay:1300});anim(1300,k=>{aS3.eps=2.26-0.18*k;draw3()},{delay:1500,e:ease});anim(600,k=>gEPS.glw.material.opacity=.5*(1-k),{delay:3000});
+   anim(1,()=>poseTo(c[0],c[1],1700),{delay:3000});
+   anim(1,()=>{cs[16].h=0.57;cs[16].p.y=restY(16,1);cs[18].vis=true;cs[18].h=.43;cs[18].p.set(SX+jit[18][0],restY(18,1),SZ+jit[18][1]);cs[18].col.copy(REDC);cs[17].col.copy(REDC);cWrite();cut3.hidden=false},{delay:4300});
+   fallOff(17,4500,1);fallOff(18,4650,1);anim(1100,k=>{aS3.price=18-1.43*k;draw3()},{delay:4500})}
+  if(b===2){poseTo(new V(X3-1.5,7.4,7),new V(X3-6.5,6.4,-6),1500);gPE.setGhost(7.96,.7);cut3.hidden=true;[17,18].forEach(i=>{cs[i].vis=false});cWrite();
+   anim(500,k=>gPE.glw.material.opacity=k*.6,{delay:1300});anim(2000,k=>{aS3.pe=7.96+(14.846-7.96)*k;draw3()},{delay:1500,e:p=>{const s=1.4;return 1+(s+1)*Math.pow(p-1,3)+s*Math.pow(p-1,2)}});anim(700,k=>gPE.glw.material.opacity=.6*(1-k),{delay:3600});
+   anim(1,()=>poseTo(new V(X3+16,10,15),new V(X3+6,8,-4),1500),{delay:3400});
+   for(let k=0;k<15;k++)dropCoin(19+k,4300+k*150,600);
+   anim(15*150+600,k=>{aS3.price=16.57+14.31*k;draw3()},{delay:4300,e:lin});
+   anim(1,()=>poseTo(c[0],c[1],2600,{drift:1}),{delay:5200})}
+  if(b===3){poseTo(c[0],c[1],2400)}}});
+
+/* ---------- 4 depot: built vs delivered ---------- */
+const X4=O(4),DZ=k=>-1-k*6.6,CARL=6.1,TAILX=X4-58;
+scene.add(boxM(214,0.3,62,new T.MeshStandardMaterial({color:0x0f1418,roughness:.95}),X4+8,0.16,-16));
+for(let k=0;k<6;k++)straightTrack(X4-110,X4+118,DZ(k),null,0.31);
+// assembly hall
+{const ribs=new T.CanvasTexture(cvs(256,256,g=>{g.fillStyle='#3a434c';g.fillRect(0,0,256,256);for(let x=0;x<256;x+=16){g.fillStyle='#2b3239';g.fillRect(x,0,5,256);g.fillStyle='#48525c';g.fillRect(x+6,0,2,256)}}));ribs.wrapS=ribs.wrapT=T.RepeatWrapping;ribs.repeat.set(10,2);
+ const wallM=new T.MeshStandardMaterial({map:ribs,metalness:.5,roughness:.55});const H0=X4-108,H1=X4-63,Z0=6,Z1=-42,HH=17;
+ scene.add(boxM(H1-H0,HH,Z0-Z1,wallM,(H0+H1)/2,HH/2,(Z0+Z1)/2));
+ const roofM=new T.MeshStandardMaterial({color:0x2a3138,metalness:.6,roughness:.5}),skyM=new T.MeshStandardMaterial({color:0x9ec7e6,emissive:0x8fc0ff,emissiveIntensity:.55,roughness:.2});
+ for(let i=0;i<5;i++){const sh=new T.Shape();sh.moveTo(0,0);sh.lineTo(9,0);sh.lineTo(9,4.2);sh.lineTo(0,0);const pr=new T.Mesh(new T.ExtrudeGeometry(sh,{depth:Z0-Z1,bevelEnabled:false}),roofM);pr.position.set(H0+i*9,HH,Z1);scene.add(pr);scene.add(boxM(0.12,3.4,Z0-Z1-1,skyM,H0+i*9+8.9,HH+2.1,(Z0+Z1)/2))}
+ const doorM=new T.MeshBasicMaterial({color:0xffd9a0});
+ for(let k=0;k<6;k++){const d=new T.Mesh(new T.PlaneGeometry(3.6,4.8),doorM);d.rotation.y=Math.PI/2;d.position.set(H1+0.05,2.7,DZ(k));scene.add(d);const gl=glow(0xffc880,11,.55);gl.position.set(H1+2.5,2.8,DZ(k));scene.add(gl);scene.add(boxM(0.5,0.5,4.6,M.steel,H1+0.25,5.3,DZ(k)))}
+ const sign=new T.Mesh(new T.PlaneGeometry(26,3),new T.MeshBasicMaterial({map:new T.CanvasTexture(cvs(1024,118,g=>{g.fillStyle='#0d1318';g.fillRect(0,0,1024,118);g.fillStyle='#eef0ea';g.font='700 66px Barlow, Arial';g.textAlign='center';g.textBaseline='middle';g.fillText('ASSEMBLY HALL',512,62)}))}));sign.rotation.y=Math.PI/2;sign.position.set(H1+0.08,8.8,-18);scene.add(sign);
+ // delivery gantry
+ const GX=X4+112;[8,-41].forEach(z=>scene.add(boxM(0.8,11,0.8,M.steel,GX,5.5,z)));scene.add(boxM(1,1.2,50,M.steel,GX,11,-16.5));
+ const gs=new T.Mesh(new T.PlaneGeometry(22,2.4),new T.MeshBasicMaterial({map:new T.CanvasTexture(cvs(1024,112,g=>{g.fillStyle='#0d1318';g.fillRect(0,0,1024,112);g.fillStyle='#3ccf8e';g.font='700 58px Barlow, Arial';g.textAlign='center';g.textBaseline='middle';g.fillText('DELIVERED TO CUSTOMERS',512,60)}))}));gs.rotation.y=-Math.PI/2;gs.position.set(GX-0.6,13.2,-16.5);scene.add(gs);
+ for(let k=0;k<6;k++){scene.add(boxM(0.3,0.3,0.3,M.greenE,GX-0.6,10.2,DZ(k)));const g2=glow(0x3ccf8e,3,.7);g2.position.set(GX-0.8,10.2,DZ(k));scene.add(g2)}
+ for(const x of [X4-30,X4+30,X4+85]){scene.add(boxM(0.5,22,0.5,M.steel,x,11,-46));const fl=glow(0xfff0d8,26,.22);fl.position.set(x,21.5,-45);scene.add(fl)}}
+
+// instanced cars
+const NROW=6,NPR=27,NCR=NROW*NPR,CS=0.45;
+const bodyI=new T.InstancedMesh(carGeo(13,false),new T.MeshStandardMaterial({color:0xffffff,metalness:.45,roughness:.32}),NCR);
+const winI=new T.InstancedMesh(new T.BoxGeometry(11.2,0.95,2.98),new T.MeshBasicMaterial({color:0xffffff}),NCR);
+const undI=new T.InstancedMesh(new T.BoxGeometry(12.2,1.1,2.3),M.dark,NCR);
+const roofI=new T.InstancedMesh(new T.BoxGeometry(4.2,0.5,1.6),new T.MeshStandardMaterial({color:0x3a434c,metalness:.6,roughness:.4}),NCR);
+const bcnI=new T.InstancedMesh(new T.BoxGeometry(0.7,0.5,0.7),new T.MeshBasicMaterial({color:0xffffff}),NCR);
+[bodyI,winI,undI,roofI,bcnI].forEach(m=>{m.instanceMatrix.setUsage(T.DynamicDrawUsage);scene.add(m)});
+const SILVER=new T.Color(0xdfe5ea),AMBC=new T.Color(0xe09a2a),WLIT=new T.Color(0xffe2a8),WDARK=new T.Color(0x1b2026),BON=new T.Color(0xffa62a);
+const dc=[];for(let i=0;i<NCR;i++)dc.push({x:0,on:false,amber:false,row:0});
+const PASTD={y:['2021','2022','2023','2024','2025'],o:[3.8,3.6,3.9,4.2,5.0],r:[3.6,3.8,3.6,3.3,3.7],m:[6.2,5.5,5.1,3.1,4.4]};
+const FUTD={y:['2026E','2027E','2028E','2029E','2030E','2031E'],o:[5.4,5.8,6.0,6.2,6.4,6.6],r:[5.1,5.5,5.8,6.0,6.2,6.4],m:[5.5,5.8,5.9,6.0,6.1,6.1]};
+function rowCounts(d,k){const n=Math.round(d.o[k]/0.25),del=Math.min(n,Math.round(d.r[k]/0.25));return{n,amb:n-del}}
+let blink=0;
+function d4Write(){const m=new T.Matrix4(),q=new T.Quaternion(),s=new V(),p=new V();const bl=0.55+0.45*Math.max(0,Math.sin(blink*5));
+ dc.forEach((c,i)=>{const z=DZ(c.row),sc=c.on?CS:0.0001;
+  p.set(c.x,0.31+0.05,z);s.set(sc,sc,sc);m.compose(p,q,s);bodyI.setMatrixAt(i,m);bodyI.setColorAt(i,c.amber?AMBC:SILVER);
+  p.set(c.x,0.36+3.05*CS,z);m.compose(p,q,s);winI.setMatrixAt(i,m);winI.setColorAt(i,c.amber?WDARK:WLIT);
+  p.set(c.x,0.36+0.62*CS,z);m.compose(p,q,s);undI.setMatrixAt(i,m);p.set(c.x,0.36+4.6*CS,z);m.compose(p,q,s);roofI.setMatrixAt(i,m);
+  const sb=c.on&&c.amber?CS*bl:0.0001;p.set(c.x,0.36+5.3*CS,z);s.set(sb,sb,sb);m.compose(p,q,s);bcnI.setMatrixAt(i,m);bcnI.setColorAt(i,BON)});
+ [bodyI,winI,undI,roofI,bcnI].forEach(o=>{o.instanceMatrix.needsUpdate=true;if(o.instanceColor)o.instanceColor.needsUpdate=true})}
+function setMargin(v,y){$("mBig").textContent=v.toFixed(1)+"%";$("mBig").style.color=v<5?"#e5463a":(v>=6?"#3ccf8e":"#eef0ea");$("mYear").textContent=y}
+const rowLab=[];for(let k=0;k<NROW;k++){rowLab.push({hidden:true,el:{className:'',innerHTML:''},pos:null})}
+function tblSet(d,n){let h='<table class="dt"><tr><th></th><th>built</th><th>delivered</th><th>waiting</th></tr>';for(let k=0;k<n;k++){const w=d.o[k]-d.r[k];h+=`<tr><td>${d.y[k]}</td><td>${d.o[k].toFixed(1)}</td><td>${d.r[k].toFixed(1)}</td><td class="${w>0.05?'amber':'dim'}">${w>0.05?w.toFixed(1):'–'}</td></tr>`}$('depotTbl').innerHTML=h+'</table><div class="dim" style="font-size:14px;margin-top:6px">CHF bn</div>'}
+const yearLab=[];for(let k=0;k<NROW;k++){const L=label(4,'',new V(X4-62.4,6.2,DZ(k)),{b:0,cls:'l'});L.hidden=true;yearLab.push(L)}
+function rowFinalX(j){return TAILX+j*CARL}
+function d4Set(d,inst,delay0=0,stagger=950){dc.forEach(c=>{c.on=false});rowLab.forEach(L=>L.hidden=true);yearLab.forEach(L=>L.hidden=true);
+ tblSet(d,inst?d.y.length:0);d.y.forEach((y,k)=>{const {n,amb}=rowCounts(d,k);const ids=[];for(let j=0;j<n;j++){const id=k*NPR+j,c=dc[id];c.row=k;c.amber=j<amb;ids.push([id,rowFinalX(j)])}
+  const front=rowFinalX(n-1)+CARL/2;yearLab[k].pos=new V(front+1.2,1.2,DZ(k));rowLab[k].pos=new V(front+1.4,1.6,DZ(k));rowLab[k].el.className='lab l';
+  rowLab[k].el.innerHTML=`<span style="font-weight:700">${d.o[k].toFixed(1)}</span> <span class="dim">built</span> · <span style="font-weight:700">${d.r[k].toFixed(1)}</span> <span class="dim">delivered</span>${amb?` · <span class="amber" style="font-weight:700">${(d.o[k]-d.r[k]).toFixed(1)} waiting</span>`:''}`;
+  yearLab[k].el.innerHTML='';
+  if(inst){ids.forEach(([id,x])=>{dc[id].x=x;dc[id].on=true});rowLab[k].hidden=false;yearLab[k].hidden=false;return}
+  const t0=delay0+k*stagger,shift=n*CARL+6;
+  anim(1,()=>{ids.forEach(([id,x])=>{dc[id].x=x-shift;dc[id].on=true});yearLab[k].hidden=false},{delay:t0});
+  anim(2300,p=>{ids.forEach(([id,x])=>{dc[id].x=x-shift*(1-p)})},{delay:t0,e:p=>1-Math.pow(1-p,4)});
+  anim(1,()=>{setMargin(d.m[k],y);tblSet(d,k+1)},{delay:t0+1900})});
+ if(inst)setMargin(d.m[d.m.length-1],d.y[d.y.length-1]);d4Write()}
+function d4Depart(){const s0=dc.map(c=>c.x);anim(2200,p=>{dc.forEach((c,i)=>{if(c.on)c.x=s0[i]+p*p*240})},{e:lin});anim(1,()=>{dc.forEach(c=>c.on=false);rowLab.forEach(L=>L.hidden=true);yearLab.forEach(L=>L.hidden=true)},{delay:2150});
+ anim(500,()=>{},{})}
+const wait25=label(4,'<span class="amber cond" style="font-size:30px">CHF 1.3bn</span><small>built in 2025, still waiting</small>',new V(TAILX+2*CARL,5.2,DZ(4)),{b:1,out:2});
+const cams4=[[new V(X4-50,30,62),new V(X4-10,0,-20)],[new V(X4-34,7,20),new V(X4-52,2.5,-24)],[new V(X4+46,24,44),new V(X4-8,0,-18)],[new V(X4+18,10,24),new V(X4-34,6,-20)]];
+S.push({o:O(4),who:'Julien · business model',beats:4,arrive:{p:cams4[0][0].clone(),t:cams4[0][1].clone()},
+ notes:['Julien: each row is one year leaving the assembly hall. The length of the train is what Stadler built, one car per quarter of a billion francs. Silver cars were delivered and booked as revenue. Amber cars were built but are still waiting.','Look at the tails: in 2024 and 2025 more and more trains wait at the factory. In 2025 alone CHF 1.3bn of production was not yet delivered. Overheads are paid when they arise, revenue only comes on delivery, and administration costs rose 65 percent. So the margin fell from 6.2 to 4.4 percent.','Forecast 2026 to 2031: the waiting trains leave, and deliveries catch up with production. By 2031 almost nothing waits; revenue rises from 5.1 to 6.4 billion.','The EBIT margin recovers to 6.1 percent in 2031, the bottom of Stadler\'s 6 to 8 percent target. Downside case 5.9, upside 6.7.'],
+ update(dt){blink+=dt;d4Write()},
+ reset(){dc.forEach(c=>c.on=false);rowLab.forEach(L=>L.hidden=true);yearLab.forEach(L=>L.hidden=true);d4Write();setMargin(6.2,'2021');$('depotTitle').textContent='2021–25: Stadler built a third more trains, but delivered no more'},
+ enter(b,inst){const c=cams4[b];
   $('depotTitle').textContent=b>=2?'2026–31: deliveries catch up, the margin returns to about 6%':'2021–25: Stadler built a third more trains, but delivered no more';
-  if(b===0)dShow(dPast,inst,600);if(b===1&&inst)dShow(dPast,true);
-  if(b===2){if(inst)dShow(dFut,true);else{const s0=Float32Array.from(dSc);anim(900,p=>{for(let i=0;i<dSc.length;i++)dSc[i]=s0[i]*(1-p);dWrite()});dShow(dFut,false,1000)}}
-  if(b===3&&inst)dShow(dFut,true)}});
-dWrite();
+  if(inst){d4Set(b>=2?FUTD:PASTD,true);setCam(c[0],c[1]);return}
+  if(b===0){d4Set(PASTD,false,700);poseTo(c[0],c[1],2600);anim(1,()=>poseTo(new V(X4-54,24,46),new V(X4+4,0,-20),5600,{e:lin,drift:0}),{delay:2600})}
+  if(b===1){poseTo(c[0],c[1],3000)}
+  if(b===2){poseTo(c[0],c[1],2600);d4Depart();anim(1,()=>d4Set(FUTD,false,0,800),{delay:2400})}
+  if(b===3){poseTo(c[0],c[1],3200)}}});
+d4Write();
 
 /* ---------- 5 cash ---------- */
 straightTrack(O(5)-80,O(5)+80,8);
@@ -1440,7 +1540,7 @@ const tGeo=new T.BoxGeometry(3.6,1,3.6);tGeo.translate(0,.5,0);const tEdge=new T
 function tower(x,mat,h,col=0xeef0ea){const g=new T.Group();g.add(new T.Mesh(tGeo,mat),new T.LineSegments(tEdge,new T.LineBasicMaterial({color:col,transparent:true,opacity:.7})));g.position.set(x,1,-6);g.userData.h=h*KT;g.scale.set(1,0.001,1);scene.add(g);return g}
 const dcfM=new T.MeshStandardMaterial({color:0x6f8293,metalness:.3,roughness:.2,transparent:true,opacity:.8}),pxM2=new T.MeshStandardMaterial({color:0xe3e8ec,metalness:.2,roughness:.35});
 const tw=[tower(O(9)-22,dcfM,42.0),tower(O(9)-17,dcfM,43.9),tower(O(9)-5,pxM2,24.52),tower(O(9),pxM2,30.88)];
-const wf=[tower(O(9)+17,pxM2,24.52),tower(O(9)+17,new T.MeshStandardMaterial({color:0x8a97a3}),1.10),tower(O(9)+17,greenM,5.26,0xa6ffd5)];
+const wf=[tower(O(9)+17,pxM2,24.52),tower(O(9)+17,new T.MeshStandardMaterial({color:0x8a97a3}),1.10),tower(O(9)+17,new T.MeshStandardMaterial({color:0x1f9c66,emissive:0x2fd08a,emissiveIntensity:.55,metalness:.2,roughness:.3,transparent:true,opacity:.95}),5.26,0xa6ffd5)];
 wf[1].position.y=1+24.52*KT;wf[2].position.y=1+25.62*KT;
 const laser=boxM(1,0.12,0.12,M.redE,0,0,-6);laser.geometry.translate(0.5,0,0);laser.position.set(O(9)+1.8,1+30.88*KT,-6);laser.scale.x=0.001;
 [[0,'42.0',0],[1,'43.9',1],[2,'24.52',0],[3,'30.88',1]].forEach(([i,t,b])=>label(9,t,new V(tw[i].position.x,2+tw[i].userData.h,-6),{b}));
@@ -1522,6 +1622,7 @@ S.push({o:0,who:'',light:true,beats:2,arrive:{p:new V(26,10,40),t:new V(0,3,-15)
   if(b===1)miniFlip(false)}});
 
 S[1].chap=['01', 'The question', 'Is the 2026 rally justified?'];S[2].chap=['02', 'The share price', 'What happened in 2026?'];S[3].chap=['03', 'The drivers', 'More profit, or more trust?'];S[4].chap=['04', 'Operations', 'Can Stadler deliver what it builds?'];S[5].chap=['05', 'Cash', 'Why does cash swing so much?'];S[6].chap=['06', 'Peers', 'How fast is Stadler growing?'];S[7].chap=['07', 'DCF valuation', 'What is Stadler worth?'];S[8].chap=['08', 'Reverse DCF', 'What does the price assume?'];S[9].chap=['09', 'Before and after H1', 'What changed on 26 August?'];S[10].chap=['10', 'Football field', 'All methods side by side'];S[11].chap=['11', 'Verdict', 'Does the rise make financial sense?'];S[12].chap=['', 'Thank you', ''];
+S[1].tr='rail';S[2].tr='crane';S[3].tr='dive';S[4].tr='orbit';S[5].tr='whip';S[6].tr='rail';S[7].tr='crane';S[8].tr='dive';S[9].tr='orbit';S[10].tr='crane';S[11].tr='whip';S[12].tr='dive';
 
 /* ======================= ENGINE ======================= */
 let cur={s:0,b:0},flying=false;
@@ -1537,15 +1638,34 @@ function goScene(n,forward,beat){flush();const from=cur.s;S[from].leave&&S[from]
  if(!forward){cur={s:n,b:beat==null?S[n].beats-1:beat};S[n].reset&&S[n].reset();showPanel(n);$('hud').classList.toggle('light',!!S[n].light);enterBeat(true);return}
  flying=true;showPanel(-1);$('readout').style.opacity=0;S[n].reset&&S[n].reset();
  {const C=$('chap'),c=S[n].chap||['','',''];C.querySelector('.n').textContent=c[0]?c[0]+' / 11':'';C.querySelector('.t').textContent=c[1];C.querySelector('.q').textContent=c[2];C.classList.remove('on');void C.offsetWidth;setTimeout(()=>C.classList.add('on'),400)}
- fly(S[from].o,S[n].o,S[n].arrive).then(()=>{flying=false;cur={s:n,b:0};showPanel(n);$('hud').classList.toggle('light',!!S[n].light);enterBeat(false)})}
-function fly(ox,nx,A){const dir=nx>=ox?1:-1,p0=camera.position.clone(),far=Math.abs(nx-ox)>300;
- const pts=[p0,p0.clone().add(new V(dir*18,16,18))];
- if(far){pts.push(new V(ox+dir*140,18,MAINZ+13),new V(nx-dir*230,18,MAINZ+13))}
- pts.push(A.p.clone().add(new V(-dir*42,12,22)),A.p.clone());
- const path=new T.CatmullRomCurve3(pts,false,'centripetal');const t0=rig.tgt.clone();rig.mode='fly';rig.follow=null;rig.drift=0;
- if(far){const mid=(ox+nx)/2;trainOnLine(passTrain,mid+dir*420,MAINZ-5);const s=mid+dir*420;anim(2600,k=>trainOnLine(passTrain,s-dir*1100*k,MAINZ-5),{delay:700,e:lin})}
- const dur=far?5200:3800;
- const C=$('chap');return anim(dur,k=>{const lb=Math.sin(Math.PI*Math.min(1,k*1.05))*64;$('lbT').style.height=$('lbB').style.height=lb+'px';const co=k<.18?k/.18:k>.72?Math.max(0,(.9-k)/.18):1;C.style.opacity=co;const p=path.getPointAt(k),tg=path.getTangentAt(Math.min(.999,k));rig.pos.copy(p);const look=p.clone().addScaledVector(tg,40).add(new V(0,-5,0));const w=Math.max(0,(k-.68)/.32),ww=w*w*(3-2*w);rig.tgt.lerpVectors(look,A.t,ww);if(k<0.12)rig.tgt.lerpVectors(t0,look,k/.12)},{e:ease}).then(()=>{C.style.opacity=0;C.classList.remove('on');$('lbT').style.height=$('lbB').style.height='0px';rig.mode='pose';rig.pos.copy(A.p);rig.tgt.copy(A.t)})}
+ fly(S[from].o,S[n].o,S[n].arrive,S[n].tr||'rail').then(()=>{flying=false;cur={s:n,b:0};showPanel(n);$('hud').classList.toggle('light',!!S[n].light);enterBeat(false)})}
+function fly(ox,nx,A,st='rail'){const dir=nx>=ox?1:-1,p0=camera.position.clone(),t0=rig.tgt.clone(),far=Math.abs(nx-ox)>300;rig.mode='fly';rig.follow=null;rig.drift=0;
+ const C=$('chap'),F=$('fade'),cv=renderer.domElement;const sm=x=>x*x*(3-2*x),cl=x=>Math.max(0,Math.min(1,x));
+ const lbox=k=>{const lb=Math.sin(Math.PI*Math.min(1,k*1.05))*64;$('lbT').style.height=$('lbB').style.height=lb+'px'};
+ const done=()=>{C.style.opacity=0;C.classList.remove('on');F.style.opacity=0;cv.style.filter='';$('lbT').style.height=$('lbB').style.height='0px';rig.mode='pose';rig.pos.copy(A.p);rig.tgt.copy(A.t)};
+ if(st==='rail'){const pts=[p0,p0.clone().add(new V(dir*18,16,18))];if(far){pts.push(new V(ox+dir*140,18,MAINZ+13),new V(nx-dir*230,18,MAINZ+13))}pts.push(A.p.clone().add(new V(-dir*42,12,22)),A.p.clone());
+  const path=new T.CatmullRomCurve3(pts,false,'centripetal');
+  if(far){const mid=(ox+nx)/2;trainOnLine(passTrain,mid+dir*420,MAINZ-5);const s=mid+dir*420;anim(2600,k=>trainOnLine(passTrain,s-dir*1100*k,MAINZ-5),{delay:700,e:lin})}
+  return anim(far?5200:3800,k=>{lbox(k);C.style.opacity=k<.18?k/.18:k>.72?Math.max(0,(.9-k)/.18):1;const p=path.getPointAt(k),tg=path.getTangentAt(Math.min(.999,k));rig.pos.copy(p);const look=p.clone().addScaledVector(tg,40).add(new V(0,-5,0));const w=Math.max(0,(k-.68)/.32),ww=sm(w);rig.tgt.lerpVectors(look,A.t,ww);if(k<0.12)rig.tgt.lerpVectors(t0,look,k/.12)},{e:ease}).then(done)}
+ if(st==='crane'){const H=170,mid=new V((p0.x+A.t.x)/2,H,(p0.z+A.t.z)/2+30),top=new V(A.t.x,H*.7,A.t.z+6);
+  const path=new T.CatmullRomCurve3([p0,p0.clone().add(new V(0,50,8)),mid,top,A.p.clone().add(new V(0,18,8)),A.p.clone()],false,'centripetal');
+  return anim(5400,k=>{lbox(k);C.style.opacity=k<.2?k/.2:k>.62?Math.max(0,(.8-k)/.18):1;const p=path.getPointAt(k);rig.pos.copy(p);const down=new V(p.x+dir*24,0,p.z-10);
+   if(k<.2)rig.tgt.lerpVectors(t0,down,sm(k/.2));else if(k<.62)rig.tgt.copy(down);else rig.tgt.lerpVectors(down,A.t,sm((k-.62)/.38))},{e:ease}).then(done)}
+ if(st==='dive'){const fw=t0.clone().sub(p0).normalize(),pe=p0.clone().addScaledVector(fw,46);pe.y=Math.max(1.5,pe.y-14);const back=A.p.clone().sub(A.t).normalize(),pa=A.p.clone().addScaledVector(back,34).add(new V(0,5,0));
+  return anim(4800,k=>{lbox(k);F.style.opacity=k<.38?sm(cl((k-.18)/.2)):k<.62?1:1-sm(cl((k-.62)/.22));C.style.opacity=k<.3?0:k<.4?(k-.3)/.1:k<.66?1:Math.max(0,(.76-k)/.1);
+   if(k<.4){const q=k/.4;rig.pos.lerpVectors(p0,pe,q*q);rig.tgt.copy(t0).addScaledVector(fw,q*q*46);cv.style.filter=`blur(${q*q*6}px)`}
+   else if(k<.6){rig.pos.copy(pa);rig.tgt.copy(A.t);cv.style.filter=''}
+   else{const q=sm((k-.6)/.4);rig.pos.lerpVectors(pa,A.p,q);rig.tgt.copy(A.t)}},{e:lin}).then(done)}
+ if(st==='orbit'){const R=A.p.clone().sub(A.t);R.y=0;const rA=R.length(),aA=Math.atan2(R.z,R.x),a0=aA-dir*1.9,hA=A.p.y;const os=new V(A.t.x+Math.cos(a0)*rA*1.5,hA+22,A.t.z+Math.sin(a0)*rA*1.5);
+  const pts=[p0,p0.clone().add(new V(dir*20,24,10))];if(far)pts.push(new V((p0.x+os.x)/2,60,MAINZ));pts.push(os);const path=new T.CatmullRomCurve3(pts,false,'centripetal');
+  return anim(far?5800:4800,k=>{lbox(k);C.style.opacity=k<.18?k/.18:k>.6?Math.max(0,(.78-k)/.18):1;
+   if(k<.45){const q=k/.45,p=path.getPointAt(sm(q));rig.pos.copy(p);const tg=path.getTangentAt(Math.min(.999,sm(q)));const look=p.clone().addScaledVector(tg,40).add(new V(0,-8,0));rig.tgt.lerpVectors(q<.25?t0:look,q<.25?look:A.t,q<.25?q/.25:sm((q-.25)/.75))}
+   else{const q=sm((k-.45)/.55),a=a0+(aA-a0)*q,r=rA*(1.5-.5*q);rig.pos.set(A.t.x+Math.cos(a)*r,os.y+(hA-os.y)*q,A.t.z+Math.sin(a)*r);rig.tgt.copy(A.t)}},{e:lin}).then(done)}
+ if(st==='whip'){const fw=t0.clone().sub(p0);const side=new V(-fw.z,0,fw.x).normalize().multiplyScalar(dir*60);const bk=A.p.clone().sub(A.t).normalize();const ps=A.p.clone().addScaledVector(bk,10);
+  return anim(2600,k=>{lbox(k*0.8);C.style.opacity=k<.3?0:k<.42?(k-.3)/.12:k<.8?1:Math.max(0,(1-k)/.2);
+   if(k<.45){const q=k/.45,e=q*q*q;rig.pos.copy(p0);rig.tgt.copy(t0).addScaledVector(side,e*1.4);cv.style.filter=`blur(${e*14}px)`}
+   else{const q=(k-.45)/.55,e=1-Math.pow(1-q,3);rig.pos.lerpVectors(ps,A.p,e);const sd=side.clone().multiplyScalar(-(1-e)*1.2);rig.tgt.copy(A.t).add(sd);cv.style.filter=`blur(${(1-e)*(1-e)*14}px)`}},{e:lin}).then(done)}
+ return fly(ox,nx,A,'rail')}
 
 /* hud + notes */
 const dots=$('dots');S.forEach(()=>dots.appendChild(document.createElement('i')));
