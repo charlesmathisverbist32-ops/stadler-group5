@@ -57,6 +57,7 @@ html,body{margin:0;height:100%;background:#000;overflow:hidden;color:var(--chalk
 #lbT{top:0}#lbB{bottom:0}
 .cap{position:absolute;left:0;right:0;bottom:92px;text-align:center;font:500 30px Barlow,Arial;color:#e8ecef;text-shadow:0 2px 16px #000}
 .dt{border-collapse:collapse;font:500 17px Barlow,Arial;width:100%}.dt th{font-weight:500;color:#8a97a3;text-align:right;padding:2px 6px;font-size:14px}.dt td{text-align:right;padding:3px 6px;border-top:1px solid rgba(255,255,255,.07)}.dt td:first-child{text-align:left;font-weight:700}
+#vig{position:absolute;inset:0;pointer-events:none;background:linear-gradient(to bottom,rgba(4,7,10,.62),rgba(4,7,10,.25) 18%,rgba(4,7,10,0) 30%,rgba(4,7,10,0) 76%,rgba(4,7,10,.55));transition:opacity .4s}
 #fade{position:absolute;inset:0;background:#05080b;opacity:0;pointer-events:none;z-index:5}
 #notes{position:fixed;left:0;right:0;bottom:0;max-height:34vh;overflow:auto;background:rgba(6,9,12,.95);color:#e8ebe6;font:17px/1.5 Barlow,Arial,sans-serif;padding:16px 28px 20px;border-top:1px solid #2a3642;display:none;z-index:20}
 #notes.show{display:block}#notes small{color:#8a97a3;display:block;margin-bottom:6px;font-size:13px}
@@ -73,6 +74,7 @@ body:hover #help{opacity:.9}
 <div id="stage">
 <canvas id="gl"></canvas>
 <div id="ov">
+ <div id="vig"></div>
  <div class="panel" data-s="0" data-light="1">
   <div class="txt" data-b="2" style="left:96px;top:70px;width:900px"><div class="cond" style="font-size:58px;line-height:1.02">Does the impressive share price increase of Stadler Rail make financial sense?</div><div class="dim" style="margin-top:10px">Group 5 · Financial Management · HSG · 7 December 2026</div></div>
  </div>
@@ -100,15 +102,20 @@ body:hover #help{opacity:.9}
   <div class="card" data-b="2" style="left:96px;top:690px;width:1100px"><div class="txt" style="position:relative">Per franc of 2027 profit, investors now pay <b>70% more</b> for Stadler than for closer peers (29% on 25 Aug).<br><span class="amber">At peer multiples the share would be worth CHF 18.13 to 28.47, below today's CHF 30.88.</span></div></div></div>
  <div class="panel" data-s="7"><div class="head"><h1 id="dcfTitle">Our DCF: the value is one long train</h1><div class="sub" id="dcfSub">Each wagon is one year of free cash flow, discounted to today. Its length is its value.</div></div>
   <div class="card" data-b="2" style="left:96px;top:676px;width:1408px"><div style="display:flex;justify-content:space-between;align-items:flex-end">
-   <div><div class="cond" style="font-size:44px">4,683</div><div class="dim">Enterprise value</div></div><div><div class="cond" style="font-size:44px">− 275</div><div class="dim">net debt</div></div><div><div class="cond" style="font-size:44px">− 44</div><div class="dim">minorities</div></div><div><div class="cond" style="font-size:44px">+ 28</div><div class="dim">associates</div></div><div><div class="cond" style="font-size:44px">4,392</div><div class="dim">equity value, CHF m</div></div><div><div class="cond" style="font-size:44px">÷ 100m</div><div class="dim">shares</div></div>
-   <div data-b="3" style="text-align:right"><div class="cond green" style="font-size:72px;line-height:1">CHF 43.9</div><div>per share, +42% vs. 30.88</div></div></div></div>
-  <div class="txt dim" data-b="3" style="left:98px;top:816px;font-size:16px">WACC 6.2% (Swiss practice, KPMG 2026) · growth after 2031: 1.0% · scenarios: bear 38.6, bull 49.3</div></div>
- <div class="panel" data-s="8"><div class="head"><h1>What the share price believes</h1><div class="sub">Reverse DCF: the long-term EBIT margin at which our model equals the share price</div></div>
-  <div class="card" data-b="2" style="left:96px;top:680px;width:1100px"><div class="txt" style="position:relative"><b class="cond" style="font-size:30px">Today's price asks for less than Stadler already earned in 2025.</b><br><span class="dim">Seen the other way: the return investors require fell from 9.3% to 8.1%; our DCF uses 6.2%.</span></div></div></div>
- <div class="panel" data-s="9"><div class="head"><h1>Price +26%, value +4%: the rally is renewed trust</h1><div class="sub">Same model on 25 Aug (day before the H1 results) and 13 Nov 2026, CHF per share</div></div>
-  <div class="card" data-b="3" style="left:96px;top:740px;width:1150px"><div class="txt" style="position:relative">Required return <b>9.3% to 8.1%</b>: the H1 results removed doubt, they did not add profit.<br><span class="dim">Sofia's P/E bridge and Hannah's multiples give the same answer.</span></div></div></div>
+   <div><div class="cond" style="font-size:44px">3,565</div><div class="dim">Enterprise value</div></div><div><div class="cond" style="font-size:44px">− 275</div><div class="dim">net debt</div></div><div><div class="cond" style="font-size:44px">− 44</div><div class="dim">minorities</div></div><div><div class="cond" style="font-size:44px">+ 28</div><div class="dim">associates</div></div><div><div class="cond" style="font-size:44px">3,274</div><div class="dim">equity value, CHF m</div></div><div><div class="cond" style="font-size:44px">÷ 100m</div><div class="dim">shares</div></div>
+   <div data-b="3" style="text-align:right"><div class="cond green" style="font-size:72px;line-height:1">CHF 34.3</div><div>per share on 13 Nov, +11% vs. 30.88</div></div></div></div>
+  <div class="txt dim" data-b="3" style="left:98px;top:816px;font-size:16px">WACC 7.2% (Martin) · growth after 2031: 1.0% · 32.7 at 31 Dec rolled forward · scenarios: bear 25.1, bull 40.7</div></div>
+ <div class="panel" data-s="8"><div class="head"><h1>What the share price believes</h1><div class="sub">Reverse DCF as a mountain railway: altitude = the long-term EBIT margin at which our model equals the share price</div></div>
+  <div class="cap" data-b="0" data-out="1">25 Aug, CHF 24.52: the price only made sense with a <b class="amber">4.9% margin</b></div>
+  <div class="cap" data-b="1" data-out="2">13 Nov, CHF 30.88: it assumes <b class="amber">5.5%</b>, above the <b>4.4% of 2025</b></div>
+  <div class="cap" data-b="2">Still below <b class="green">our 6.1%</b> and the 6–8% target in the clouds <span class="dim">· required return 8.7% to 7.8%, ours 7.2%</span></div></div>
+ <div class="panel" data-s="9"><div class="head"><h1>Price +26%, value +9%: the rally is renewed trust</h1><div class="sub">Same model on 25 Aug (day before the H1 results) and 13 Nov 2026. Height = CHF per share</div></div>
+  <div class="cap" data-b="0" data-out="1">25 Aug: price <b>CHF 24.52</b>, our DCF <b class="green">31.3</b>, 28% higher</div>
+  <div class="cap" data-b="1" data-out="2">13 Nov: price <b>CHF 30.88</b> (+26%), our DCF <b class="green">34.3</b> (+9%)</div>
+  <div class="cap" data-b="2" data-out="3">The +6.36 bridge: forecasts <b>2.30 (36%)</b>, lower required return <b class="green">4.06 (64%)</b></div>
+  <div class="cap" data-b="3">The train crossed on trust: the gap to our value shrank from 28% to 11%</div></div>
  <div class="panel" data-s="10"><div class="head"><h1 id="fieldTitle">Five ways to value Stadler</h1><div class="sub" id="fieldSub">Each platform is a range of value per share, CHF</div></div>
-  <div class="card" data-b="4" style="left:96px;top:740px;width:1200px"><div class="txt" style="position:relative"><b>Market-based methods sit at or below CHF 30.88.</b> Only the DCF says the price is too low,<br><span class="dim">and it falls to the price at a required return of about 8%.</span></div></div></div>
+  <div class="card" data-b="4" style="left:96px;top:740px;width:1200px"><div class="txt" style="position:relative"><b>Every method overlaps CHF 30.88: the rally brought Stadler to about fair value.</b><br><span class="dim">Only the DCF base case (34.3) sits higher, and only if the margin recovers to 6%.</span></div></div></div>
  <div class="panel" data-s="11"></div>
  <div class="panel" data-s="12" data-light="1"><div id="flapmini"></div></div>
 </div>
@@ -1084,7 +1091,7 @@ function glow(color=0xffffff,size=4,op=1){const s=new T.Sprite(new T.SpriteMater
 
 /* ---------- world: sky, mountains, ground, main line ---------- */
 const skyGroup=new T.Group();scene.add(skyGroup);
-{const g=new T.SphereGeometry(3000,32,16);const m=new T.ShaderMaterial({side:T.BackSide,depthWrite:false,fog:false,uniforms:{},vertexShader:'varying vec3 p;void main(){p=normalize(position);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:'varying vec3 p;void main(){float h=clamp(p.y,0.,1.);vec3 a=vec3(.075,.105,.145),b=vec3(.012,.02,.03);gl_FragColor=vec4(mix(a,b,pow(h,.45)),1.);}'});skyGroup.add(new T.Mesh(g,m));
+{const g=new T.SphereGeometry(3000,32,16);const m=new T.ShaderMaterial({side:T.BackSide,depthWrite:false,fog:false,uniforms:window.__skyU={a:{value:new T.Color(.075,.105,.145)},b:{value:new T.Color(.012,.02,.03)}},vertexShader:'varying vec3 p;void main(){p=normalize(position);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:'uniform vec3 a;uniform vec3 b;varying vec3 p;void main(){float h=clamp(p.y,0.,1.);gl_FragColor=vec4(mix(a,b,pow(h,.45)),1.);}'});skyGroup.add(new T.Mesh(g,m));
  const n=1800,pos=new Float32Array(n*3);for(let i=0;i<n;i++){const th=Math.random()*6.283,ph=Math.acos(Math.random()*.9);pos[i*3]=2800*Math.sin(ph)*Math.cos(th);pos[i*3+1]=2800*Math.cos(ph)+60;pos[i*3+2]=2800*Math.sin(ph)*Math.sin(th)}
  const sg=new T.BufferGeometry();sg.setAttribute('position',new T.BufferAttribute(pos,3));skyGroup.add(new T.Points(sg,new T.PointsMaterial({color:0xcfd8e6,size:1.6,sizeAttenuation:false,fog:false,transparent:true,opacity:.8})));
  // alpine ridge
@@ -1477,32 +1484,34 @@ S.push({o:O(6),who:'Martin and Hannah · peers',beats:3,arrive:{p:new V(O(6)-60,
 
 /* ---------- 7 DCF train ---------- */
 straightTrack(O(7)-60,O(7)+460,0);platform(O(7)-60,O(7)+460,6.5,5);for(let x=O(7)-50;x<O(7)+460;x+=30)if(x<O(7)-25||x>O(7)+95)lamp(x,9.2);
-const PV=[5.8,172.8,182.5,191.2,193.1,192.6],KF=0.06;const wag=[];let wx=O(7)-10;
+const PV=[5.8,146.7,157.6,166.6,168.3,167.5],KF=0.06;const wag=[];let wx=O(7)-10;
 PV.forEach((v,i)=>{const L=Math.max(2.6,v*KF);const c=makeCar(L,{});c.userData.home=wx+L/2;wx+=L+1.1;scene.add(c);wag.push(c);label(7,`’${26+i}<small>${v.toFixed(0)}</small>`,new V(c.userData.home,7.2,0),{b:0,out:1})});
 const WX=O(7)+4,WZ=-24,KB=4.2,DW=8.4,DD=6;
-scene.add(boxM(78,0.5,13,M.concreteDark,WX+31,-0.19,WZ));
+scene.add(boxM(92,0.5,13,M.concreteDark,WX+38,-0.19,WZ));
 function colBox(h,mat,x,y0){const m=boxM(DW,h,DD,mat,x,0,WZ);scene.add(m);m.geometry.translate(0,h/2,0);m.userData.y0=y0;m.position.y=y0;return m}
 const cW=bodyMat(0xdfe4e8),cTV=new T.MeshStandardMaterial({color:0x14704a,emissive:0x0a4a2e,emissiveIntensity:.45,roughness:.4}),cEV=bodyMat(0xb9c3cc),cEq=new T.MeshStandardMaterial({color:0x1c9a62,emissive:0x0f6a40,emissiveIntensity:.45,roughness:.35});
 const stack=[];let sy=0;PV.forEach(v=>{const h=v/1000*KB;stack.push(colBox(Math.max(.02,h-.06),cW,WX,sy));sy+=h});
-const H_FCF=sy,H_TV=3.7442*KB,H_EV=H_FCF+H_TV,H_ADJ=0.291*KB,H_EQ=H_EV-H_ADJ,H_MC=3.088*KB;
+const H_FCF=sy,H_TV=2.7529*KB,H_EV=H_FCF+H_TV,H_ADJ=0.291*KB,H_EQ=H_EV-H_ADJ,H_MC=3.088*KB,H_EQ2=3.4284*KB;
 const tvB=colBox(H_TV,cTV,WX+13,H_FCF),evB=colBox(H_EV,cEV,WX+26,0),adjB=colBox(H_ADJ,M.red,WX+39,H_EQ),eqB=colBox(H_EQ,cEq,WX+52,0);
+const rollB=colBox(H_EQ2-H_EQ,new T.MeshStandardMaterial({color:0x3ccf8e,emissive:0x1f9c66,emissiveIntensity:.6,roughness:.35}),WX+65,H_EQ);rollB.visible=false;
+const lR=label(7,'<span class="green">CHF 3.43bn</span><small>at 13 Nov: CHF 34.3 per share</small>',new V(WX+65,H_EQ2+1.2,WZ),{b:3});lR.hidden=true;
 const dLink=[[WX,WX+13,H_FCF],[WX+13,WX+26,H_EV],[WX+26,WX+39,H_EV],[WX+39,WX+52,H_EQ]].map(([a,b,y])=>{const m=boxM(b-a-DW,0.1,0.1,M.concrete,(a+b)/2,y,WZ+DD/2);scene.add(m);m.visible=false;return m});
 const mcLine=boxM(1,0.22,0.22,new T.MeshStandardMaterial({color:0xe5463a,emissive:0xd83a2e,emissiveIntensity:.9}),0,H_MC,WZ+DD/2+0.3);scene.add(mcLine);mcLine.geometry.translate(0.5,0,0);mcLine.position.x=WX-6;mcLine.scale.x=0.001;
 const L7=(h,p,b,o={})=>label(7,h,p,Object.assign({b},o));
-const lF=L7('CHF 0.94bn<small>cash flows 2026–31</small>',new V(WX,H_FCF+1.2,WZ),1),lT=L7('<span class="green">CHF 3.74bn · 80%</span><small>terminal value, after 2031</small>',new V(WX+13,H_EV+1.2,WZ),1);lT.hidden=true;
+const lF=L7('CHF 0.81bn<small>cash flows 2026–31</small>',new V(WX,H_FCF+1.2,WZ),1),lT=L7('<span class="green">CHF 2.75bn · 77%</span><small>terminal value, after 2031</small>',new V(WX+13,H_EV+1.2,WZ),1);lT.hidden=true;
 L7('<small>2026–31</small>',new V(WX,-1.1,WZ+DD/2+1),1,{cls:''});L7('<small>after 2031</small>',new V(WX+13,-1.1,WZ+DD/2+1),1);
-const lE=L7('CHF 4.68bn<small>enterprise value</small>',new V(WX+26,H_EV+1.2,WZ),2),lA=L7('<span class="red">− 0.29bn</span><small>net debt, minorities,<br>associates</small>',new V(WX+39,H_EV+1.2,WZ),2),lQ=L7('<span class="green">CHF 4.39bn</span><small>equity value</small>',new V(WX+52,H_EQ+1.2,WZ),2);
-const lM=L7('<span class="red">Market value at 30.88: CHF 3.09bn</span>',new V(WX-5,H_MC+1.9,WZ+DD/2),3,{cls:'l'});lM.hidden=true;
-const lG=L7('<span class="cond green" style="font-size:44px">+42%</span>',new V(WX+59.5,(H_MC+H_EQ)/2,WZ+DD/2),3,{cls:'l'});lG.hidden=true;
+const lE=L7('CHF 3.57bn<small>enterprise value</small>',new V(WX+26,H_EV+1.2,WZ),2),lA=L7('<span class="red">− 0.29bn</span><small>net debt, minorities,<br>associates</small>',new V(WX+39,H_EV+1.2,WZ),2),lQ=L7('<span class="green">CHF 3.27bn</span><small>equity value 31 Dec</small>',new V(WX+52,H_EQ+1.2,WZ),2);
+const lM=L7('<span class="red">Market value at 30.88: CHF 3.09bn</span>',new V(WX-7,H_MC,WZ+DD/2),3,{cls:'r'});lM.hidden=true;
+const lG=L7('<span class="cond green" style="font-size:44px">+11%</span>',new V(WX+72.5,(H_MC+H_EQ)/2,WZ+DD/2),3,{cls:'l'});lG.hidden=true;
 function wPlace(off,y=0){wag.forEach(c=>c.position.set(c.userData.home+off,y,0))}
 function dcfState(b){wPlace(b===0?0:420,b===0?0:-12);stack.forEach(m=>{m.position.y=b>=1?m.userData.y0:m.userData.y0+60;m.visible=b>=1});tvB.position.y=b>=1?H_FCF:H_FCF+80;tvB.visible=b>=1;
  [evB,eqB].forEach(m=>{m.scale.y=b>=2?1:0.001;m.visible=b>=2});adjB.visible=b>=2;adjB.scale.y=b>=2?1:.001;dLink.forEach((m,i)=>m.visible=b>=2||(b>=1&&i===0));
- mcLine.scale.x=b>=3?66:0.001;lT.hidden=b<1;lM.hidden=lG.hidden=b<3}
-const dcfCams=[[new V(O(7)+26,7,50),new V(O(7)+26,3,0)],[new V(WX+9,11,54),new V(WX+8,10,WZ)],[new V(WX+26,13,58),new V(WX+26,7.5,WZ)],[new V(WX+34,15,60),new V(WX+30,8.8,WZ)]];
+ mcLine.scale.x=b>=3?79:0.001;rollB.visible=b>=3;rollB.scale.y=b>=3?1:.001;lR.hidden=b<3;lT.hidden=b<1;lM.hidden=lG.hidden=b<3}
+const dcfCams=[[new V(O(7)+26,7,50),new V(O(7)+26,3,0)],[new V(WX+9,11,54),new V(WX+8,10,WZ)],[new V(WX+26,13,58),new V(WX+26,7.5,WZ)],[new V(WX+40,15,68),new V(WX+36,8.4,WZ)]];
 S.push({o:O(7),who:'Charles · DCF',beats:4,arrive:{p:new V(O(7)-40,9,52),t:new V(O(7)+10,3,0)},
- notes:['Charles: our DCF, built on the team\'s forecasts. Each wagon is one year of free cash flow, discounted to today, and its length is its value. 2026 is almost nothing because of the working-capital outflow; from 2027 about CHF 180m a year.','Stack the six years: CHF 0.94bn. Now everything after 2031, the terminal value at 1 percent growth: CHF 3.74bn, 80 percent of the total. That is why the discount rate matters so much in this valuation.','Together, enterprise value 4.68bn. Minus net debt of 275 million and minorities of 44, plus associates of 28: equity value 4.39bn, divided by 100 million shares.','CHF 43.9 per share. The red line is what the market pays at 30.88: 3.09bn. Our value is 42 percent higher. WACC 6.2 percent from Swiss market practice, KPMG 2026. Even our bear case gives 38.6.'],
+ notes:['Charles: our DCF, built on the team\'s forecasts. Each wagon is one year of free cash flow, discounted to today; its length is its value. 2026 is almost nothing because of the working-capital outflow; from 2027 about CHF 150 to 170m a year in today\'s money.','Stack the six years: CHF 0.81bn. Now everything after 2031, the terminal value at 1 percent growth: CHF 2.75bn, over three quarters of the total. That is why the discount rate matters so much. We use 7.2 percent, Martin\'s WACC.','Together, enterprise value 3.57bn. Minus net debt of 275 million and minorities of 44, plus associates of 28: equity value 3.27bn at the end of 2025, or 32.7 francs per share.','Rolled forward to 13 November and after the 50-centime dividend: CHF 34.3 per share. The red line is what the market pays at 30.88. Our value is 11 percent higher. In the bear case it would be 25.1, in the bull case 40.7.'],
  reset(){dcfState(0);wPlace(420)},
- enter(b,inst){const c=dcfCams[b];$('dcfTitle').textContent=['Our DCF: the value is one long train','80% of the value comes after 2031','From enterprise value to equity value','Our DCF: CHF 43.9 per share, 42% above the price'][b];$('dcfSub').textContent=['Each wagon is one year of free cash flow, discounted to today. Its length is its value.','Six years of cash flows, then the terminal value at 1% growth. CHF bn, discounted at 6.2%','Subtract what belongs to lenders and minority owners, add stakes in associates. CHF bn','The red line is what the market pays for the whole company today'][b];
+ enter(b,inst){const c=dcfCams[b];$('dcfTitle').textContent=['Our DCF: the value is one long train','Over three quarters of the value comes after 2031','From enterprise value to equity value','Our DCF: CHF 34.3 per share, 11% above the price'][b];$('dcfSub').textContent=['Each wagon is one year of free cash flow, discounted to today. Its length is its value.','Six years of cash flows, then the terminal value at 1% growth. CHF bn, discounted at 7.2%','Subtract what belongs to lenders and minority owners, add stakes in associates. CHF bn','Rolled forward to 13 Nov, after the CHF 0.50 dividend. The red line is what the market pays'][b];
   if(inst){dcfState(b);setCam(c[0],c[1]);return}
   if(b===0){dcfState(0);wPlace(420);poseTo(c[0],c[1],2400);anim(3600,k=>wag.forEach(w=>w.position.x=w.userData.home+420*(1-k)),{e:easeOut,delay:200})}
   if(b===1){poseTo(new V(WX+3,9,26),new V(WX+7,9,WZ),2600);wag.forEach((w,i)=>anim(900,k=>w.position.y=-12*k,{delay:i*120,e:easeIn}));
@@ -1512,56 +1521,112 @@ S.push({o:O(7),who:'Charles · DCF',beats:4,arrive:{p:new V(O(7)-40,9,52),t:new 
    anim(1,()=>poseTo(c[0],c[1],2600,{drift:1}),{delay:3000})}
   if(b===2){poseTo(c[0],c[1],2200);[evB].forEach(m=>{m.visible=true;anim(1300,k=>m.scale.y=Math.max(.001,k),{delay:500,e:easeOut})});anim(1,()=>{dLink[1].visible=dLink[2].visible=true;adjB.visible=true},{delay:1700});anim(700,k=>adjB.scale.y=Math.max(.001,k),{delay:1700,e:easeOut});
    anim(1,()=>{dLink[3].visible=true;eqB.visible=true},{delay:2500});anim(1300,k=>eqB.scale.y=Math.max(.001,k),{delay:2500,e:easeOut})}
-  if(b===3){poseTo(c[0],c[1],1800);anim(1200,k=>mcLine.scale.x=Math.max(.001,66*k),{delay:500,e:easeOut});anim(1,()=>{lM.hidden=false},{delay:900});anim(1,()=>{lG.hidden=false},{delay:1700})}}});
+  if(b===3){poseTo(c[0],c[1],1800);anim(1200,k=>mcLine.scale.x=Math.max(.001,79*k),{delay:500,e:easeOut});rollB.visible=true;anim(900,k=>rollB.scale.y=Math.max(.001,k),{delay:1500,e:easeOut});anim(1,()=>{lR.hidden=false},{delay:2200});anim(1,()=>{lM.hidden=false},{delay:900});anim(1,()=>{lG.hidden=false},{delay:1700})}}});
 
-/* ---------- 8 reverse DCF ---------- */
-const RX=m=>O(8)-90+m*20;straightTrack(O(8)-130,O(8)+130,0);
-boxM(RX(8)-RX(6),1.1,4,M.concrete,(RX(6)+RX(8))/2,0.55,5.2);boxM(RX(8)-RX(6),0.12,0.25,M.greenE,(RX(6)+RX(8))/2,1.15,7.1);{const g=glow(0x3ccf8e,30,.25);g.position.set((RX(6)+RX(8))/2,2,6);scene.add(g)}
-label(8,'<span class="green">Management target 6–8%</span>',new V((RX(6)+RX(8))/2,3,7),{b:0});
-for(let m=0;m<=9;m++){boxM(0.15,1.6,0.15,M.steel,RX(m),0.8,-3.4);boxM(0.7,0.45,0.08,M.whiteE,RX(m),1.7,-3.4);label(8,`<small>${m}%</small>`,new V(RX(m),2.4,-3.4),{b:0})}
-[[3.1,0xe5463a,'3.1%<small>2024 low point</small>'],[4.4,0xffffff,'4.4%<small>2025 actual</small>'],[6.1,0x3ccf8e,'6.1%<small>our 2031 forecast</small>']].forEach(([m,c,t])=>{signal(RX(m),-5.5,c,null,5);label(8,t,new V(RX(m),7.4,-5.5),{b:0})});
-const rTrain=makeTrain([11,11],{stripe:M.amberE});scene.add(rTrain);let rM=-1.2;
-function rPlace(m){rM=m;trainOnLine(rTrain,RX(m),0)}
-const rLab=label(8,'',new V(),{b:0});rLab.fn=()=>new V(RX(rM)-5,11.5,0);
-function rText(b){rLab.el.innerHTML=b===0?'<span class="amber cond" style="font-size:30px">Price implies 3.5%</span><small>25 Aug · CHF 24.52</small>':'<span class="amber cond" style="font-size:30px">Price implies 4.3%</span><small>13 Nov · CHF 30.88</small>'}
-const rFollow=()=>[new V(RX(rM)-12,7,28),new V(RX(rM)+4,2.5,0)];
-S.push({o:O(8),who:'Charles · reverse DCF',beats:3,arrive:{p:new V(O(8)-130,10,34),t:new V(O(8)-95,2,0)},
- notes:['Reverse DCF: instead of asking what Stadler is worth, we ask what margin the share price assumes, keeping everything else in our model. On 25 August, at CHF 24.52, the market priced a long-term margin of only 3.5 percent. Close to the 2024 low.','After the H1 results, at CHF 30.88, the train moves to 4.3 percent.','And it stops before the 4.4 percent Stadler already delivered in 2025, far from the 6 to 8 percent target. Today\'s price asks for less than what Stadler already earns. The same story from the other side: the return investors require fell from 9.3 to 8.1 percent; our DCF uses 6.2.'],
- reset(){rPlace(-1.2);rText(0)},
- enter(b,inst){rText(b);const wide=[new V(O(8)+6,20,74),new V(O(8)+6,2,0)];
-  if(inst){rPlace(b===0?3.5:4.3);if(b===2)setCam(wide[0],wide[1]);else{const[p,t]=rFollow();setCam(p,t);follow(rFollow,.08)}return}
-  if(b===0){rPlace(-1.2);follow(rFollow,.05);const s=rM;anim(5200,k=>rPlace(s+(3.5-s)*k),{delay:500,e:p=>1-Math.pow(1-p,2.4)})}
-  if(b===1){follow(rFollow,.06);const s=rM;anim(3000,k=>rPlace(s+(4.3-s)*k))}
-  if(b===2)poseTo(wide[0],wide[1],3200)}});
+/* ---------- 8 reverse DCF: the rack railway ---------- */
+const X8=O(8),MX=m=>X8-70+(m-2.5)*26,MY=m=>Math.max(0,(m-2.5)*9);
+{const W=270,D=180,nx=150,nz=100,geo=new T.PlaneGeometry(W,D,nx,nz);geo.rotateX(-Math.PI/2);
+ const pos=geo.attributes.position,cols=new Float32Array(pos.count*3),c=new T.Color(),snow=new T.Color(0xaab6c0),rock=new T.Color(0x4a5058),rock2=new T.Color(0x343a41),grass=new T.Color(0x1f2d22),grass2=new T.Color(0x2a3a28);
+ const nz2=(x,z)=>Math.sin(x*.061+1.3)*Math.cos(z*.083)*4+Math.sin(x*.19+z*.15)*1.3+Math.cos(x*.037-z*.052)*5+Math.sin(x*.41-z*.33)*.5;
+ for(let i=0;i<pos.count;i++){const x=X8+pos.getX(i),z=pos.getZ(i)+28;const m=2.5+(x-MX(2.5))/26;const sl=MY(Math.min(9.4,m))-(m>9.4?(m-9.4)*12:0);
+  let h;if(z<-3){const d=-z-3;h=sl-0.5+d*0.62+Math.max(0,nz2(x,z))*Math.min(1,d/12)*2.2+Math.max(0,Math.sin(x*.025+.4))*d*0.35}else if(z<3.2){h=sl-0.45}else{const d=z-3.2;h=sl-0.45-d*1.15+nz2(x,z)*.25*Math.min(1,d/6)}
+  h=Math.max(0.06+Math.max(0,nz2(x,z))*.15,h);pos.setY(i,h);
+  const t=Math.min(1,Math.max(0,(h-34)/10)),n=Math.min(1,Math.max(0,nz2(x*1.9,z*1.9)/12+.5));
+  if(h>40+n*6)c.copy(snow);else if(h>22+n*8)c.copy(rock).lerp(rock2,n);else c.copy(grass).lerp(grass2,n);if(h>30&&h<=40+n*6)c.lerp(snow,t*.6);
+  cols[i*3]=c.r;cols[i*3+1]=c.g;cols[i*3+2]=c.b}
+ geo.setAttribute('color',new T.BufferAttribute(cols,3));geo.computeVertexNormals();
+ const terr=new T.Mesh(geo,new T.MeshStandardMaterial({vertexColors:true,flatShading:true,roughness:.95}));terr.position.set(X8,0,28);scene.add(terr);
+ // pines
+ const tg=new T.ConeGeometry(1,3.4,6);tg.translate(0,1.7,0);const trunk=new T.CylinderGeometry(.18,.22,.8,5);trunk.translate(0,.4,0);
+ const NT=520,ti=new T.InstancedMesh(tg,new T.MeshStandardMaterial({color:0x1c2e22,roughness:.9,flatShading:true}),NT),tt=new T.InstancedMesh(trunk,M.sleeper,NT);const mm=new T.Matrix4(),q=new T.Quaternion(),sc=new V(),p=new V(),rc=new T.Raycaster();let k=0,tries=0;
+ while(k<NT&&tries<6000){tries++;const x=X8-125+Math.random()*250,z=-80+Math.random()*120;if(Math.abs(z)<6)continue;rc.set(new V(x,200,z),new V(0,-1,0));const hit=rc.intersectObject(terr)[0];if(!hit||hit.point.y>30||hit.point.y<0.3)continue;const s=0.7+Math.random()*1.1;p.copy(hit.point);sc.set(s,s*(0.9+Math.random()*.5),s);q.setFromAxisAngle(UP,Math.random()*6);mm.compose(p,q,sc);ti.setMatrixAt(k,mm);tt.setMatrixAt(k,mm);k++}
+ ti.count=tt.count=k;scene.add(ti,tt)}
+const rCurve=new T.CatmullRomCurve3([new V(X8-128,0.3,0),new V(MX(2.5)-16,0.3,0),new V(MX(3.0),MY(3.0)+0.3,0),new V(MX(5.5),MY(5.5)+0.3,0),new V(MX(9.2),MY(9.2)+0.3,0)],false,'centripetal');
+curveTrack(rCurve,scene);const rL=rCurve.getLength();
+const rTab=[];for(let i=0;i<=2000;i++){const u=i/2000;rTab.push([rCurve.getPointAt(u).x,u*rL])}
+function sAtM(m){const x=MX(m);let lo=0,hi=rTab.length-1;while(hi-lo>1){const mid=(lo+hi)>>1;if(rTab[mid][0]<x)lo=mid;else hi=mid}const a=rTab[lo],b=rTab[hi];return a[1]+(b[1]-a[1])*((x-a[0])/((b[0]-a[0])||1))}
+{const s0=sAtM(2.6),s1=sAtM(9.1),n=Math.floor((s1-s0)/0.38),ti=new T.InstancedMesh(new T.BoxGeometry(0.2,0.16,0.42),new T.MeshStandardMaterial({color:0x8d969e,metalness:.9,roughness:.3}),n),mm=new T.Matrix4(),q=new T.Quaternion();
+ for(let i=0;i<n;i++){const u=(s0+i*0.38)/rL,pp=rCurve.getPointAt(u),tg=rCurve.getTangentAt(u);q.setFromUnitVectors(new V(1,0,0),tg);mm.compose(pp.clone().add(new V(0,0.56,0)),q,new V(1,1,1));ti.setMatrixAt(i,mm)}scene.add(ti);
+ const rb=new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3([rCurve.getPointAt(s0/rL).add(new V(0,.42,0)),rCurve.getPointAt(s1/rL).add(new V(0,.42,0))]),8,0.09,6),M.rail);scene.add(rb)}
+function sign8(txt,sub,col,m,side=1){const g=new T.Group();const cv=cvs(512,150,gx=>{gx.fillStyle='#0d1318';gx.fillRect(0,0,512,150);gx.fillStyle=col;gx.fillRect(0,0,12,150);gx.fillStyle='#eef0ea';gx.font='700 70px Barlow, Arial';gx.textBaseline='middle';gx.fillText(txt,34,52);gx.fillStyle='#9fb0bd';gx.font='500 34px Barlow, Arial';gx.fillText(sub,36,112)});
+ const pl=new T.Mesh(new T.PlaneGeometry(6.2,1.8),new T.MeshBasicMaterial({map:new T.CanvasTexture(cv)}));pl.position.set(0,4.2,0);g.add(pl);[-2.6,2.6].forEach(x=>boxM(0.14,4,0.14,M.steel,x,2.1,-0.1,g));
+ boxM(7.5,0.5,3,M.concrete,1.4,0.25,-2.4,g);const lg=glow(new T.Color(col).getHex(),6,.6);lg.position.set(-3.4,5.4,0.2);g.add(lg);boxM(0.3,0.3,0.12,new T.MeshStandardMaterial({color:col,emissive:col,emissiveIntensity:2}),-3.4,5.4,0.1,g);
+ g.position.set(MX(m),MY(m)+0.1,4.6*side);if(side<0)g.rotation.y=Math.PI;scene.add(g);return g}
+sign8('3.1%','2024 low point','#e5463a',3.1);sign8('4.4%','2025 actual','#ffffff',4.4);sign8('6.1%','our forecast 2031','#3ccf8e',6.1);sign8('6–8%','management target','#3ccf8e',7.4);
+for(let m=3;m<=9;m++){scene.add(boxM(0.12,1.2,0.12,M.steel,MX(m),MY(m)+0.6,-2.4));scene.add(boxM(0.9,0.45,0.08,M.whiteE,MX(m),MY(m)+1.35,-2.4));label(8,`<small>${m}%</small>`,new V(MX(m),MY(m)+2.1,-2.4),{b:0})}
+const clouds8=[];for(let i=0;i<26;i++){const s=glow(0xdfe8ef,18+Math.random()*22,0.07+Math.random()*.06);s.position.set(MX(6+Math.random()*2.6)+(Math.random()-.5)*20,MY(6.4+Math.random()*1.8)+Math.random()*6,-30+Math.random()*40);s.material.blending=T.NormalBlending;s.userData.v=(Math.random()-.5)*1.2;scene.add(s);clouds8.push(s)}
+const snowN=1600,snowG=new T.BufferGeometry(),snowP=new Float32Array(snowN*3);for(let i=0;i<snowN;i++){snowP[i*3]=X8-120+Math.random()*240;snowP[i*3+1]=Math.random()*80;snowP[i*3+2]=-60+Math.random()*110}
+snowG.setAttribute('position',new T.BufferAttribute(snowP,3));const snow8=new T.Points(snowG,new T.PointsMaterial({color:0xffffff,size:0.32,transparent:true,opacity:.75,depthWrite:false}));scene.add(snow8);
+const cogTrain=makeTrain([8.5,8.5],{stripe:M.whiteE});const cogBody=bodyMat(0xc7322a);cogTrain.traverse(o=>{if(o.isMesh&&o.material===BODY)o.material=cogBody});scene.add(cogTrain);
+let rmS=sAtM(2.0);function cogPlace(s){rmS=s;trainOnCurve(cogTrain,rCurve,s,rL,0)}
+const head8=glow(0xfff1c8,9,.0);scene.add(head8);
+const cogLab=label(8,'',new V(),{b:0});cogLab.fn=()=>rCurve.getPointAt(Math.min(1,rmS/rL)).add(new V(-3,7.5,0));
+const cogTxt=['<span class="amber cond" style="font-size:30px">Price implies 4.9%</span><small>25 Aug · CHF 24.52</small>','<span class="amber cond" style="font-size:30px">Price implies 5.5%</span><small>13 Nov · CHF 30.88</small>'];
+const cogFollow=()=>{const p=rCurve.getPointAt(Math.min(1,rmS/rL));return[p.clone().add(new V(-30,7,34)),p.clone().add(new V(16,4,0))]};
+const cams8=[[new V(X8-68,13,54),new V(X8-2,22,-8)],null,[new V(X8+2,30,104),new V(X8+4,25,-10)]];
+S.push({o:O(8),who:'Charles · reverse DCF',beats:3,arrive:{p:cams8[0][0].clone(),t:cams8[0][1].clone()},sky:[0x3a2c3c,0x0b0f18],
+ notes:['Reverse DCF, shown as a mountain railway: the altitude is the long-term EBIT margin. We ask which margin the share price assumes, keeping everything else in our model. On 25 August, at CHF 24.52, the price only made sense with a margin of 4.9 percent.','After the H1 results, at CHF 30.88, the train climbs to 5.5 percent. That is above the 4.4 percent Stadler earned in 2025: the market now expects a real recovery.','But it is still below our 6.1 percent and the 6 to 8 percent target, up in the clouds. Seen from the other side: the return investors require fell from 8.7 to 7.8 percent; our DCF uses 7.2.'],
+ update(dt){const a=snowG.attributes.position;for(let i=0;i<snowN;i++){let y=a.array[i*3+1]-dt*(2.2+(i%7)*.3);a.array[i*3]+=Math.sin(blinkT8+i)*dt*.4;if(y<0)y+=80;a.array[i*3+1]=y}a.needsUpdate=true;blinkT8+=dt;clouds8.forEach(c=>c.position.x+=c.userData.v*dt);
+  const p=rCurve.getPointAt(Math.min(1,(rmS+1)/rL));head8.position.copy(p).add(new V(0,1.4,0))},
+ reset(){cogPlace(sAtM(1.6));head8.material.opacity=0;cogLab.el.innerHTML=cogTxt[0];cogLab.hidden=true},
+ enter(b,inst){cogLab.el.innerHTML=cogTxt[Math.min(1,b)];
+  if(inst){cogPlace(sAtM(b===0?4.9:5.5));head8.material.opacity=.8;cogLab.hidden=false;if(b===2)setCam(cams8[2][0],cams8[2][1]);else{const[p,t]=cogFollow();setCam(p,t);follow(cogFollow,.08)}return}
+  if(b===0){cogPlace(sAtM(1.6));cogLab.hidden=true;anim(800,k=>head8.material.opacity=.8*k,{delay:400});const s0=rmS,s1=sAtM(4.9);anim(7000,k=>cogPlace(s0+(s1-s0)*k),{delay:600,e:p=>p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2});anim(1,()=>follow(cogFollow,.03),{delay:2600});anim(1,()=>{cogLab.hidden=false},{delay:7000})}
+  if(b===1){follow(cogFollow,.04);const s0=rmS,s1=sAtM(5.5);anim(4200,k=>cogPlace(s0+(s1-s0)*k),{e:p=>p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2})}
+  if(b===2)poseTo(cams8[2][0],cams8[2][1],3800)}});
+let blinkT8=0;
 
-/* ---------- 9 towers t0 -> t1 ---------- */
-boxM(76,1,28,M.concrete,O(9),0.5,-6);const KT=0.62;
-const tGeo=new T.BoxGeometry(3.6,1,3.6);tGeo.translate(0,.5,0);const tEdge=new T.EdgesGeometry(tGeo);
-function tower(x,mat,h,col=0xeef0ea){const g=new T.Group();g.add(new T.Mesh(tGeo,mat),new T.LineSegments(tEdge,new T.LineBasicMaterial({color:col,transparent:true,opacity:.7})));g.position.set(x,1,-6);g.userData.h=h*KT;g.scale.set(1,0.001,1);scene.add(g);return g}
-const dcfM=new T.MeshStandardMaterial({color:0x6f8293,metalness:.3,roughness:.2,transparent:true,opacity:.8}),pxM2=new T.MeshStandardMaterial({color:0xe3e8ec,metalness:.2,roughness:.35});
-const tw=[tower(O(9)-22,dcfM,42.0),tower(O(9)-17,dcfM,43.9),tower(O(9)-5,pxM2,24.52),tower(O(9),pxM2,30.88)];
-const wf=[tower(O(9)+17,pxM2,24.52),tower(O(9)+17,new T.MeshStandardMaterial({color:0x8a97a3}),1.10),tower(O(9)+17,new T.MeshStandardMaterial({color:0x1f9c66,emissive:0x2fd08a,emissiveIntensity:.55,metalness:.2,roughness:.3,transparent:true,opacity:.95}),5.26,0xa6ffd5)];
-wf[1].position.y=1+24.52*KT;wf[2].position.y=1+25.62*KT;
-const laser=boxM(1,0.12,0.12,M.redE,0,0,-6);laser.geometry.translate(0.5,0,0);laser.position.set(O(9)+1.8,1+30.88*KT,-6);laser.scale.x=0.001;
-[[0,'42.0',0],[1,'43.9',1],[2,'24.52',0],[3,'30.88',1]].forEach(([i,t,b])=>label(9,t,new V(tw[i].position.x,2+tw[i].userData.h,-6),{b}));
-label(9,'<span class="cond" style="font-size:34px">+4%</span>',new V(O(9)-19.5,6+24*KT,-6),{b:1});label(9,'<span class="cond green" style="font-size:34px">+26%</span>',new V(O(9)-2.5,6+30.88*KT,-6),{b:1});
-label(9,'DCF value<small>25 Aug · 13 Nov</small>',new V(O(9)-19.5,-1.2,-3),{b:0});label(9,'Share price<small>25 Aug · 13 Nov</small>',new V(O(9)-2.5,-1.2,-3),{b:0});
-label(9,'24.52<small>price 25 Aug</small>',new V(O(9)+19.5,1+12*KT,-6),{b:2,cls:'l'});label(9,'+1.10 · 17%<small>better forecasts</small>',new V(O(9)+19.5,1+21.5*KT,-6),{b:2,cls:'l'});label(9,'<span class="green">+5.26 · 83%</span><small>lower required return</small>',new V(O(9)+19.5,1+31.5*KT,-6),{b:2,cls:'l'});
-function tSet(arr,v){arr.forEach(t=>t.scale.y=Math.max(0.001,t.userData.h*v))}
-const tCams=[[new V(O(9)-8,14,74),new V(O(9)-8,17,-6)],[new V(O(9)-6,14,76),new V(O(9)-6,17,-6)],[new V(O(9)+2,15,80),new V(O(9)+2,17,-6)],[new V(O(9)+2,12,84),new V(O(9)+2,19,-6)]];
-S.push({o:O(9),who:'Charles · t0 vs t1',beats:4,arrive:{p:new V(O(9)-40,14,66),t:new V(O(9)-8,12,-6)},
- notes:['Same model on two dates: 25 August, the day before the H1 results, and 13 November, each with the information available then. On 25 August our DCF said 42.0; the share was at 24.52.','On 13 November the DCF value is 43.9, plus 4 percent. The share price is 30.88, plus 26 percent. Forecasts barely moved.','So where did the CHF 6.36 come from? Better forecasts explain 1.10, 17 percent. The remaining 5.26, 83 percent, is a lower required return: investors simply trust Stadler more.','The required return fell from 9.3 to 8.1 percent. Sofia\'s P/E bridge and Hannah\'s multiples give the same answer: the rally is renewed trust, not new profit.'],
- reset(){tSet(tw,0);tSet(wf,0);wf[1].position.y=60;wf[2].position.y=70;laser.scale.x=0.001},
- enter(b,inst){const c=tCams[b];inst?setCam(c[0],c[1]):poseTo(c[0],c[1],2400);
-  if(inst){tw.forEach((t,i)=>t.scale.y=Math.max(0.001,t.userData.h*(i%2===0||b>=1?1:0)));if(b>=2){tSet(wf,1);wf[1].position.y=1+24.52*KT;wf[2].position.y=1+25.62*KT;laser.scale.x=15.2}else{tSet(wf,0);laser.scale.x=0.001}return}
-  if(b===0)[tw[0],tw[2]].forEach((t,i)=>anim(1800,k=>t.scale.y=Math.max(.001,t.userData.h*k),{delay:i*250,e:easeOut}));
-  if(b===1)[tw[1],tw[3]].forEach((t,i)=>anim(1800,k=>t.scale.y=Math.max(.001,t.userData.h*k),{delay:i*250,e:easeOut}));
-  if(b===2){wf[1].scale.y=wf[1].userData.h;wf[2].scale.y=wf[2].userData.h;anim(1500,k=>wf[0].scale.y=Math.max(.001,wf[0].userData.h*k),{e:easeOut});
-   anim(900,k=>wf[1].position.y=60-(60-(1+24.52*KT))*k,{delay:1500,e:easeIn});anim(900,k=>wf[2].position.y=70-(70-(1+25.62*KT))*k,{delay:2400,e:easeIn});anim(900,k=>laser.scale.x=Math.max(.001,15.2*k),{delay:3400})}}});
+/* ---------- 9 the share-price bridge t0 -> t1 ---------- */
+const X9=O(9),KB9=0.95,ZB=-6,LA=X9-38,RB=X9+38,hA=24.52*KB9,hM=(24.52+2.30)*KB9,hB=30.88*KB9;
+const stoneTex=new T.CanvasTexture(cvs(256,256,g=>{g.fillStyle='#5d636b';g.fillRect(0,0,256,256);for(let y=0;y<256;y+=32)for(let x=(y/32)%2*32;x<256+64;x+=64){const v=80+Math.random()*30|0;g.fillStyle=`rgb(${v},${v+4},${v+9})`;g.fillRect(x-62,y+2,60,28)}}));stoneTex.wrapS=stoneTex.wrapT=T.RepeatWrapping;
+const stoneM=new T.MeshStandardMaterial({map:stoneTex,roughness:.9});
+// river and banks
+{const rv=new T.Mesh(new T.PlaneGeometry(34,360),new T.MeshStandardMaterial({color:0x10202c,metalness:.85,roughness:.18,emissive:0x061018}));rv.rotation.x=-Math.PI/2;rv.position.set(X9,0.08,ZB);scene.add(rv);
+ const rk=new T.InstancedMesh(new T.DodecahedronGeometry(1,0),new T.MeshStandardMaterial({color:0x4a5058,roughness:.95,flatShading:true}),140),mm=new T.Matrix4(),q=new T.Quaternion();
+ for(let i=0;i<140;i++){const side=i%2?1:-1,s=0.6+Math.random()*1.8;q.setFromEuler(new T.Euler(Math.random()*3,Math.random()*3,0));mm.compose(new V(X9+side*(16+Math.random()*4),s*.3,ZB-170+Math.random()*340),q,new V(s,s*.7,s));rk.setMatrixAt(i,mm)}scene.add(rk);
+ for(let i=0;i<14;i++){const g=glow(0x9fd4ff,4,.25);g.position.set(X9+(Math.random()-.5)*26,0.4,ZB-60+Math.random()*120);scene.add(g)}}
+function pier(x,h){const g=new T.Group();const geo=new T.CylinderGeometry(1.9,3.1,h,4,1);geo.rotateY(Math.PI/4);geo.translate(0,h/2,0);const m=new T.Mesh(geo,stoneM);g.add(m);
+ boxM(6.4,0.9,6.4,M.concreteDark,0,h-0.45,0,g);boxM(7.5,1.2,7.5,stoneM,0,0.6,0,g);g.position.set(x,0,ZB);g.scale.y=0.001;scene.add(g);return g}
+const piers=[pier(LA,hA-0.45),pier(X9,hM-0.45),pier(RB,hB-0.45)];
+scene.add(boxM(40,hA-0.45,9,stoneM,LA-22,(hA-0.45)/2,ZB));scene.add(boxM(40,hB-0.45,9,stoneM,RB+22,(hB-0.45)/2,ZB));
+function span(x0,y0,x1,y1,mat,trim){const g=new T.Group(),L=Math.hypot(x1-x0,y1-y0);boxM(L,1.0,5.2,mat,0,0,0,g);[-2.5,2.5].forEach(z=>{boxM(L,0.9,0.18,trim,0,0.9,z,g)});[-0.72,0.72].forEach(z=>boxM(L,0.1,0.1,M.rail,0,0.62,z,g));
+ for(let i=0;i<L;i+=3){boxM(0.22,1.4,5.6,trim,-L/2+i,-1.1,0,g)}g.rotation.z=Math.atan2(y1-y0,x1-x0);g.userData.home=new V((x0+x1)/2,(y0+y1)/2,ZB);g.position.copy(g.userData.home);g.visible=false;scene.add(g);return g}
+const trustM=new T.MeshStandardMaterial({color:0x1f9c66,emissive:0x1d8a5a,emissiveIntensity:.55,metalness:.3,roughness:.3}),trustTrim=new T.MeshStandardMaterial({color:0x6fe0a8,emissive:0x3ccf8e,emissiveIntensity:.9});
+const sp1=span(LA,hA,X9,hM,M.concrete,M.steel),sp2=span(X9,hM,RB,hB,trustM,trustTrim);
+scene.add(boxM(80,0.9,5.2,M.concrete,LA-40,hA,ZB));scene.add(boxM(80,0.9,5.2,M.concrete,RB+40,hB,ZB));
+const glassM=new T.MeshStandardMaterial({color:0xbfe9d4,transparent:true,opacity:.38,metalness:.2,roughness:.1,emissive:0x3ccf8e,emissiveIntensity:.45,depthWrite:false});
+function slab(x,v){const g=new T.Group();boxM(12,0.4,8,glassM,0,0,0,g);const gl9=glow(0x3ccf8e,16,.35);g.add(gl9);const e=new T.LineSegments(new T.EdgesGeometry(new T.BoxGeometry(12,0.4,8)),new T.LineBasicMaterial({color:0x6fe0a8}));g.add(e);
+ const n=Math.floor((v*KB9-(x===LA?hA:hB))/0.9);for(let i=0;i<n;i+=2){boxM(0.12,0.5,0.12,M.greenE,0,-(i+0.5)*0.9*0.5-0.6,0,g)}g.position.set(x,v*KB9,ZB);g.scale.set(1,1,1);g.userData.op=0;g.visible=false;scene.add(g);return g}
+const slabA=slab(LA,31.34),slabB=slab(RB,34.28);
+const bTrain=makeTrain([9,9,9],{stripe:M.redE});scene.add(bTrain);
+const bCurve=new T.CatmullRomCurve3([new V(LA-80,hA+0.55,ZB),new V(LA-10,hA+0.55,ZB),new V(LA,hA+0.55,ZB),new V(X9,hM+0.55,ZB),new V(RB,hB+0.55,ZB),new V(RB+10,hB+0.55,ZB),new V(RB+80,hB+0.55,ZB)],false,'centripetal');const bL=bCurve.getLength();
+let bS=0;function bPlace(s){bS=s;trainOnCurve(bTrain,bCurve,s,bL,0)}
+const bHead=glow(0xfff1c8,10,0);scene.add(bHead);
+const L9=(h,p,b,o={})=>label(9,h,p,Object.assign({b},o));
+L9('<span class="cond" style="font-size:30px">24.52</span><small>share price 25 Aug</small>',new V(LA+4,hA-3.5,ZB+3),0,{cls:'l'});
+L9('<span class="cond green" style="font-size:26px">DCF 31.3</span><small>price 28% below</small>',new V(LA,31.34*KB9+1.6,ZB),0);
+L9('<span class="cond" style="font-size:30px">30.88</span><small>share price 13 Nov · +26%</small>',new V(RB-4,hB-3.5,ZB+3),1,{cls:'r'});
+L9('<span class="cond green" style="font-size:26px">DCF 34.3</span><small>+9% · price 11% below</small>',new V(RB,34.28*KB9+1.6,ZB),1);
+L9('<span class="cond" style="font-size:28px">+2.30 · 36%</span><small>better forecasts</small>',new V((LA+X9)/2,(hA+hM)/2+4.2,ZB),2);
+L9('<span class="cond green" style="font-size:28px">+4.06 · 64%</span><small>lower required return</small>',new V((X9+RB)/2,(hM+hB)/2+4.6,ZB),2);
+function slabShow(s,on){s.visible=on}
+const cams9=[[new V(X9-8,hA-4,46),new V(LA+2,hA+1,ZB)],[new V(X9-6,hA+2,96),new V(X9,hA-2,ZB)],[new V(X9+10,hA+14,62),new V(X9,hA+1,ZB)],[new V(X9+34,hA-6,64),new V(X9-4,hA+2,ZB)]];
+const bFollow=()=>{const p=bCurve.getPointAt(Math.min(1,bS/bL));return[p.clone().add(new V(-18,4,22)),p.clone().add(new V(10,0,0))]};
+S.push({o:O(9),who:'Charles · t0 vs t1',beats:4,arrive:{p:cams9[0][0].clone(),t:cams9[0][1].clone()},sky:[0x2d3552,0x080b14],
+ notes:['The bridge from 25 August to 13 November. Height is CHF per share. On 25 August, the day before the H1 results, the share stood at 24.52. With that day\'s forecasts our DCF said 31.3: the price was 28 percent below it.','On 13 November the share is at 30.88, plus 26 percent. The same model with the new revenue forecasts gives 34.3, plus 9 percent. The price climbed most of the way to our value.','How was the bridge built? Better forecasts carry the first 2.30 francs, about one third. The remaining 4.06, two thirds, is the green span: investors asking for a lower return, from 8.7 to 7.8 percent.','So the train crossed on trust. The H1 results removed doubt, they did not add much profit. Sofia\'s P/E bridge and Hannah\'s multiples give the same answer.'],
+ update(dt){const p=bCurve.getPointAt(Math.min(1,(bS+0.5)/bL));bHead.position.copy(p).add(new V(0.5,1.2,0))},
+ reset(){piers.forEach(p=>p.scale.y=0.001);[sp1,sp2].forEach(s=>{s.visible=false;s.position.copy(s.userData.home)});slabShow(slabA,false);slabShow(slabB,false);bPlace(0);bHead.material.opacity=0},
+ enter(b,inst){const c=cams9[b];
+  if(inst){piers[0].scale.y=1;piers[1].scale.y=b>=2?1:0.001;piers[2].scale.y=b>=1?1:0.001;slabShow(slabA,true);slabShow(slabB,b>=1);sp1.visible=sp2.visible=b>=2;bPlace(b>=3?bL-60:0);bHead.material.opacity=b>=3?.8:0;setCam(c[0],c[1]);return}
+  if(b===0){poseTo(c[0],c[1],2600);anim(1800,k=>piers[0].scale.y=Math.max(.001,k),{delay:400,e:easeOut});anim(1,()=>slabShow(slabA,true),{delay:2200})}
+  if(b===1){poseTo(c[0],c[1],2800);anim(1800,k=>piers[2].scale.y=Math.max(.001,k),{delay:900,e:easeOut});anim(1,()=>slabShow(slabB,true),{delay:2700})}
+  if(b===2){poseTo(c[0],c[1],2200);anim(1400,k=>piers[1].scale.y=Math.max(.001,k),{delay:300,e:easeOut});
+   [[sp1,1700],[sp2,3000]].forEach(([s,dl])=>{anim(1,()=>{s.visible=true;s.position.y=s.userData.home.y+40},{delay:dl});anim(1000,k=>s.position.y=s.userData.home.y+40*(1-k),{delay:dl,e:easeIn});anim(1,()=>{rig.shake=.22},{delay:dl+1000});anim(1,()=>{rig.shake=0},{delay:dl+1300})})}
+  if(b===3){bPlace(0);anim(500,k=>bHead.material.opacity=.8*k);follow(bFollow,.05);anim(7500,k=>bPlace((bL-60)*k),{e:p=>p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2});anim(1,()=>poseTo(c[0],c[1],2600),{delay:7600})}}});
 
 /* ---------- 10 football field ---------- */
 const FX=v=>O(10)+(v-35)*4,FZ=k=>-k*9,FY=5;
-const FR=[['DCF, WACC 8.0% to 5.5%','base forecast',31.3,51.6,0x2fb07a,2],['DCF scenarios, WACC 6.2%','bear to bull',38.6,49.3,0x2fb07a,2],['Peer multiples, P/E 2027','Hannah',18.13,28.47,0xe0a030,1],['Analyst target, Aug to Nov','LSEG I/B/E/S average',22.40,30.33,0x7491ad,0],['2026 trading range','Sofia · LSEG',17.93,32.40,0x7491ad,0]];
+const FR=[['DCF, WACC 8.2% to 6.2%','base forecast',28.93,41.70,0x2fb07a,2],['DCF scenarios, WACC 7.2%','bear to bull',25.09,40.71,0x2fb07a,2],['Peer multiples, P/E 2027','Hannah',18.13,28.47,0xe0a030,1],['Analyst target, Aug to Nov','LSEG I/B/E/S average',22.40,30.33,0x7491ad,0],['2026 trading range','Sofia · LSEG',17.93,32.40,0x7491ad,0]];
 scene.add(boxM(178,0.16,50,new T.MeshBasicMaterial({color:0x0a0e12}),O(10),0.12,-18));
 for(let v=15;v<=55;v+=5){scene.add(boxM(v%10?0.22:0.34,0.06,48,new T.MeshBasicMaterial({color:v%10?0x1f2831:0x34404c}),FX(v),0.24,-18));label(10,`<span class="cond" style="font-size:24px">${v}</span>`,new V(FX(v),0.2,8.5),{b:0})}
 
@@ -1574,8 +1639,8 @@ const fPlat=FR.map(([n,s,a,b,col,bt],k)=>{const g=new T.Group();const w=FX(b)-FX
  for(const[bb,oo]of[[bt,bt+1],[4,99]]){label(10,`${n} <span style="font-weight:400;color:#c3ccd4;font-size:15px">· ${s}</span>`,new V(FX(a),FY+0.7,FZ(k)-3.1),{b:bb,out:oo,cls:'l'});
  label(10,`<span class="cond" style="font-size:22px">${a.toFixed(2)}</span>`,new V(FX(a)-1,FY+0.6,FZ(k)),{b:bb,out:oo,cls:'r'});
  label(10,`<span class="cond" style="font-size:22px">${b.toFixed(2)}</span>`,new V(FX(b)+1,FY+0.6,FZ(k)),{b:bb,out:oo,cls:'l'})};return{g,bt}});
-const beacon=boxM(0.5,1,0.5,new T.MeshStandardMaterial({color:0x2fb07a,emissive:0x2fb07a,emissiveIntensity:.8}),FX(43.92),FY+0.6,FZ(0.5));scene.add(beacon);beacon.geometry.translate(0,0.5,0);beacon.scale.y=0.001;
-const lBase=label(10,'<span class="green">Base case 43.92</span>',new V(FX(43.92),FY+9.5,FZ(0.5)),{b:2,out:3});
+const beacon=boxM(0.5,1,0.5,new T.MeshStandardMaterial({color:0x2fb07a,emissive:0x2fb07a,emissiveIntensity:.8}),FX(34.28),FY+0.6,FZ(0.5));scene.add(beacon);beacon.geometry.translate(0,0.5,0);beacon.scale.y=0.001;
+const lBase=label(10,'<span class="green">Base case 34.28</span>',new V(FX(34.28),FY+9.5,FZ(0.5)),{b:2,out:3});
 const fx=FX(30.88);const fTrack=new T.Group();fTrack.rotation.y=-Math.PI/2;fTrack.position.set(fx,0,0);scene.add(fTrack);straightTrack(-420,420,0,fTrack);
 const fTrain=makeTrain([12,12,12],{stripe:M.redE});const fTG=new T.Group();fTG.rotation.y=-Math.PI/2;fTG.position.set(fx,0,0);fTG.add(fTrain);scene.add(fTG);let fHead=-170;trainOnLine(fTrain,fHead,0);
 const fLaser=boxM(1.0,0.2,1,new T.MeshStandardMaterial({color:0xd62a1f,emissive:0xc4160c,emissiveIntensity:.6}),fx,FY+0.75,0);scene.add(fLaser);fLaser.geometry.translate(0,0,0.5);fLaser.position.z=-44;fLaser.scale.z=0.001;
@@ -1585,9 +1650,9 @@ function fRise(k,v){fPlat[k].g.scale.y=Math.max(.001,v)}
 function fieldState(b){FR.forEach((r,k)=>fRise(k,b>=r[5]?1:0));beacon.scale.y=b>=2?9:.001;fHead=b>=3?150:-170;trainOnLine(fTrain,fHead,0);fLaser.scale.z=b>=3?52:.001;fTG.visible=b===3;fTrack.visible=b<4;lPrice.hidden=b<3}
 const fCams=[[new V(FX(25)-24,11,-4),new V(FX(25),FY,-32)],[new V(FX(23)-26,12,10),new V(FX(23),FY,-18)],[new V(FX(44)+30,13,22),new V(FX(44),FY,-6)],[new V(fx+8,3.2,36),new V(fx-1,4,-12)],[new V(O(10)+2,136,-6),new V(O(10)+2,0,-17)]];
 S.push({o:O(10),who:'Charles · football field',beats:5,arrive:{p:new V(FX(15)-60,8,24),t:new V(FX(20),FY,-30)},
- notes:['Now all methods on one field, an axis from 15 to 55 francs per share. First the market itself: the 2026 trading range, 17.93 to 32.40, and the average analyst target, which moved from 22.40 in August to 30.33 in November, following the price.','Peer multiples, Hannah\'s work: CHF 18 to 28.','Our DCF: 38.6 to 49.3 across bear and bull scenarios, 31 to 52 across discount rates from 8 down to 5.5 percent. Base case 43.9.','And here comes the market: the share price on 13 November, CHF 30.88.','From above, the classic football field. Market-based methods sit at or below the price. Only the DCF says the share is too cheap, and it falls to the price at a required return of about 8 percent. The multiples range is still being finalised by Hannah.'],
+ notes:['Now all methods on one field, an axis from 15 to 55 francs per share. First the market itself: the 2026 trading range, 17.93 to 32.40, and the average analyst target, which moved from 22.40 in August to 30.33 in November, following the price.','Peer multiples, Hannah\'s work: CHF 18 to 28.','Our DCF: 25 to 41 across bear and bull scenarios, 29 to 42 across discount rates from 8.2 down to 6.2 percent. Base case 34.3.','And here comes the market: the share price on 13 November, CHF 30.88.','From above, the classic football field. Every method overlaps the price: the rally brought Stadler to about fair value. Only the DCF base case sits a little higher, and only if the margin recovery to 6 percent comes through.'],
  reset(){fieldState(0);$('fieldTitle').textContent='Five ways to value Stadler';$('fieldSub').textContent='Each platform is a range of value per share, CHF'},
- enter(b,inst){const c=fCams[b];$('fieldTitle').textContent=b>=4?'Only the DCF sees the price as too low':'Five ways to value Stadler';$('fieldSub').textContent=b>=4?'Value ranges by method, CHF per share · red = share price on 13 Nov':'Each platform is a range of value per share, CHF';
+ enter(b,inst){const c=fCams[b];$('fieldTitle').textContent=b>=4?'All methods meet around today\'s price':'Five ways to value Stadler';$('fieldSub').textContent=b>=4?'Value ranges by method, CHF per share · red = share price on 13 Nov':'Each platform is a range of value per share, CHF';
   if(inst){fieldState(b);setCam(c[0],c[1]);return}
   poseTo(c[0],c[1],b===0?3200:b===4?4200:b===3?2200:2600,{e:ease,drift:b===4?0:1});
   FR.forEach((r,k)=>{if(r[5]===b)anim(1500,v=>fRise(k,v),{delay:500+(k%2)*500,e:p=>{const s=1.7;return 1+(s+1)*Math.pow(p-1,3)+s*Math.pow(p-1,2)}})});
@@ -1599,9 +1664,9 @@ S.push({o:O(10),who:'Charles · football field',beats:5,arrive:{p:new V(FX(15)-6
 /* ---------- 11 verdict board ---------- */
 station(O(11));
 const board2=new FlapBoard(32,5,[14],[[0,'Question'],[14,'Answer']],22);board2.mesh.position.set(O(11),7.4,-5);scene.add(board2.mesh);[-11.6,11.6].forEach(x=>boxM(0.4,8,0.4,M.steel,O(11)+x,8,-5.3));
-const vRows=[['THE RALLY','JUSTIFIED',GRN],['DRIVEN BY','TRUST, NOT PROFIT',''],['PRICE ASSUMES','4.3% MARGIN',''],['NEXT STOP','6-8% MARGIN',GRN],['WATCH','CASH CONVERSION',AMB]];
+const vRows=[['THE RALLY','JUSTIFIED',GRN],['DRIVEN BY','TRUST, NOT PROFIT',''],['OUR VALUE','CHF 34.3  +11%',GRN],['PRICE ASSUMES','5.5% MARGIN',''],['UPSIDE NEEDS','6% MARGIN',AMB]];
 S.push({o:O(11),who:'Group 5 · verdict',beats:5,arrive:{p:new V(O(11)-34,8,46),t:new V(O(11),6.5,-5)},
- notes:['Our verdict. The rally makes financial sense.','It is driven by trust, not by higher profit forecasts: forecasts barely moved, the required return fell.','The price assumes only a 4.3 percent long-term margin, less than Stadler earned in 2025.','Further upside needs Stadler to reach its 6 to 8 percent margin target.','And what to watch: whether profit finally turns into cash, without relying on customer down-payments.'],
+ notes:['Our verdict. The rally makes financial sense.','It is driven by trust, not by higher profit forecasts: forecasts moved 9 percent, the price 26.','Our DCF gives 34.3 francs per share, 11 percent above the price: the share is about fairly valued now. Section rating B plus.','The price assumes a 5.5 percent long-term margin: above the 4.4 percent of 2025, below our 6.1.','So further upside needs Stadler to reach a 6 percent margin, and turn profit into cash without relying on customer down-payments.'],
  reset(){for(let r=0;r<5;r++)board2.set(r,'',{},true)},
  enter(b,inst){for(let r=0;r<5;r++){const d=vRows[r];if(r<=b){if(inst||r===b)board2.set(r,pad(d[0],14)+pad(d[1],18),d[2]?colRange(14,18,d[2]):{},inst)}else board2.set(r,'',{},true)}
   const p=new V(O(11)+3,7.4,21.5-b*0.4),t=new V(O(11),7.2,-5);inst||b>0?(inst?setCam(p,t):poseTo(p,t,1800)):poseTo(p,t,3200)},
@@ -1623,6 +1688,7 @@ S.push({o:0,who:'',light:true,beats:2,arrive:{p:new V(26,10,40),t:new V(0,3,-15)
 
 S[1].chap=['01', 'The question', 'Is the 2026 rally justified?'];S[2].chap=['02', 'The share price', 'What happened in 2026?'];S[3].chap=['03', 'The drivers', 'More profit, or more trust?'];S[4].chap=['04', 'Operations', 'Can Stadler deliver what it builds?'];S[5].chap=['05', 'Cash', 'Why does cash swing so much?'];S[6].chap=['06', 'Peers', 'How fast is Stadler growing?'];S[7].chap=['07', 'DCF valuation', 'What is Stadler worth?'];S[8].chap=['08', 'Reverse DCF', 'What does the price assume?'];S[9].chap=['09', 'Before and after H1', 'What changed on 26 August?'];S[10].chap=['10', 'Football field', 'All methods side by side'];S[11].chap=['11', 'Verdict', 'Does the rise make financial sense?'];S[12].chap=['', 'Thank you', ''];
 S[1].tr='rail';S[2].tr='crane';S[3].tr='dive';S[4].tr='orbit';S[5].tr='whip';S[6].tr='rail';S[7].tr='crane';S[8].tr='dive';S[9].tr='orbit';S[10].tr='crane';S[11].tr='whip';S[12].tr='dive';
+S[2].sky=[2367546,460815];S[4].sky=[2761238,461068];S[6].sky=[1517112,329999];S[10].sky=[1451056,329740];S[11].sky=[3418399,526862];
 
 /* ======================= ENGINE ======================= */
 let cur={s:0,b:0},flying=false;
@@ -1634,7 +1700,9 @@ function enterBeat(inst){applyPanel(inst);S[cur.s].enter(cur.b,inst);renderNotes
 function flush(){for(let i=0;i<6&&anims.length;i++)finishAnims()}
 function next(){if(flying)return;if(cur.b<S[cur.s].beats-1){flush();cur.b++;enterBeat(false)}else if(cur.s<S.length-1)goScene(cur.s+1,true)}
 function prev(){if(flying)return;flush();if(cur.b>0){cur.b--;enterBeat(true)}else if(cur.s>0)goScene(cur.s-1,false)}
-function goScene(n,forward,beat){flush();const from=cur.s;S[from].leave&&S[from].leave();
+const DEFSKY=[new T.Color(.075,.105,.145),new T.Color(.012,.02,.03)];let skyT=DEFSKY;function hexC(h){return new T.Color(h).convertSRGBToLinear().multiplyScalar(1)}
+function setSkyT(n){const s=S[n]&&S[n].sky;skyT=s?[new T.Color(s[0]).multiplyScalar(1/255*255),new T.Color(s[1])]:DEFSKY;if(s){skyT=[new T.Color(((s[0]>>16)&255)/255,((s[0]>>8)&255)/255,(s[0]&255)/255),new T.Color(((s[1]>>16)&255)/255,((s[1]>>8)&255)/255,(s[1]&255)/255)]}}
+function goScene(n,forward,beat){setSkyT(arguments[0]);flush();const from=cur.s;S[from].leave&&S[from].leave();
  if(!forward){cur={s:n,b:beat==null?S[n].beats-1:beat};S[n].reset&&S[n].reset();showPanel(n);$('hud').classList.toggle('light',!!S[n].light);enterBeat(true);return}
  flying=true;showPanel(-1);$('readout').style.opacity=0;S[n].reset&&S[n].reset();
  {const C=$('chap'),c=S[n].chap||['','',''];C.querySelector('.n').textContent=c[0]?c[0]+' / 11':'';C.querySelector('.t').textContent=c[1];C.querySelector('.q').textContent=c[2];C.classList.remove('on');void C.offsetWidth;setTimeout(()=>C.classList.add('on'),400)}
@@ -1674,14 +1742,14 @@ function renderNotes(){const n=$('notes');n.innerHTML='';const sm=document.creat
 
 /* loop */
 let last=performance.now(),TIME=0;
-function loop(now){const dt=Math.min(0.05,(now-last)/1000);last=now;NOW=now;TIME+=dt;tickAnims();
+function loop(now){const dt=Math.min(0.05,(now-last)/1000);last=now;NOW=now;TIME+=dt;tickAnims();if(window.__skyU){const k=1-Math.pow(0.25,dt);__skyU.a.value.lerp(skyT[0],k);__skyU.b.value.lerp(skyT[1],k);if(scene.fog)scene.fog.color.copy(__skyU.a.value).multiplyScalar(.58)}
  S.forEach((s,i)=>{if(s.update&&(i===cur.s||i===0||i===12))s.update(dt)});
  let p=rig.pos,t=rig.tgt;
  if(rig.mode==='follow'&&rig.follow){const[fp,ft]=rig.follow();rig.pos.lerp(fp,rig.smooth);rig.tgt.lerp(ft,rig.smooth)}
  camera.position.copy(rig.pos);
  if(rig.drift){camera.position.x+=Math.sin(TIME*.31)*.45*rig.drift;camera.position.y+=Math.sin(TIME*.23)*.3*rig.drift;camera.position.z+=Math.cos(TIME*.27)*.4*rig.drift}
  if(rig.shake){camera.position.x+=(Math.random()-.5)*rig.shake;camera.position.y+=(Math.random()-.5)*rig.shake}
- let bk=1;if(cur.s===0||cur.s===12){bk=Math.min(1,camera.position.distanceTo(FILL.p)/12)}if(window.__bloom)__bloom.strength=0.55*bk;$("hud").style.opacity=bk<0.6?0:1;
+ let bk=1;if(cur.s===0||cur.s===12){bk=Math.min(1,camera.position.distanceTo(FILL.p)/12)}if(window.__bloom)__bloom.strength=0.55*bk;$("hud").style.opacity=bk<0.6?0:1;$("vig").style.opacity=bk<0.6?0:1;
  camera.lookAt(rig.tgt);skyGroup.position.set(camera.position.x,0,camera.position.z);
  (composer&&bk>0.02)?composer.render():renderer.render(scene,camera);updLabels();requestAnimationFrame(loop)}
 
@@ -1696,7 +1764,7 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{board1.dr
 
 /* start */
 {const m=/^#scene-(\d+)-(\d+)$/.exec(location.hash);let s0=0,b0=0;if(m){s0=Math.min(S.length-1,+m[1]);b0=Math.min(S[s0].beats-1,+m[2])}
- cur={s:s0,b:b0};S.forEach(s=>s.reset&&s.reset());showPanel(s0);$('hud').classList.toggle('light',!!S[s0].light);enterBeat(true);requestAnimationFrame(loop)}
+ cur={s:s0,b:b0};setSkyT(s0);if(window.__skyU){__skyU.a.value.copy(skyT[0]);__skyU.b.value.copy(skyT[1])}S.forEach(s=>s.reset&&s.reset());showPanel(s0);$('hud').classList.toggle('light',!!S[s0].light);enterBeat(true);requestAnimationFrame(loop)}
 }
 }
 </script>
