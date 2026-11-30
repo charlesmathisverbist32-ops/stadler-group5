@@ -95,9 +95,8 @@ body:hover #help{opacity:.9}
   <div class="cap" data-b="1" data-out="2"><b class="amber">2025: CHF 1.3bn built, not delivered.</b> Costs are paid now, revenue comes on delivery: <b class="red">margin 6.2% to 4.4%</b></div>
   <div class="cap" data-b="2" data-out="3">2026–31: the backlog leaves, <b>deliveries catch up with production</b></div>
   <div class="cap" data-b="3">Margin back to <b class="green">6.1% by 2031</b>, the bottom of the 6–8% target <span class="dim">(downside 5.9%, upside 6.7%)</span></div></div>
- <div class="panel" data-s="5"><div class="head"><h1 id="cashTitle">Profit is booked on delivery. Cash arrives at the order.</h1><div class="sub" id="cashSub">One train, three moments</div></div>
-  <div class="txt" data-b="1" data-out="2" style="left:98px;top:800px">Over 2017–25, operating cash = <b>1.06× profit</b>: it arrives, just years later</div>
-  <div class="txt" data-b="3" style="left:98px;top:236px"><b class="amber">Main risk: fewer down-payments would tie up about CHF 324m</b></div></div>
+ <div class="panel" data-s="5"><div class="head"><h1 id="cashTitle">Profit is steady. Cash is a rollercoaster.</h1><div class="sub" id="cashSub"></div></div>
+  <div class="cap" data-b="3"><b class="amber">Main risk:</b> if down-payments shrink, about <b>CHF 324m</b> could flow out (Lara)</div></div>
  <div class="panel" data-s="6"><div class="head"><h1 id="peersTitle">Stadler grew fastest of all listed rail peers</h1><div class="sub" id="peersSub">Revenue growth, latest half year vs. prior year</div></div>
   <div class="card" data-b="2" style="left:96px;top:690px;width:1100px"><div class="txt" style="position:relative">Per franc of 2027 profit, investors now pay <b>70% more</b> for Stadler than for closer peers (29% on 25 Aug).<br><span class="amber">At peer multiples the share would be worth CHF 18.13 to 28.47, below today's CHF 30.88.</span></div></div></div>
  <div class="panel" data-s="7"><div class="head"><h1 id="dcfTitle">Our DCF: the value is one long train</h1><div class="sub" id="dcfSub">Each wagon is one year of free cash flow, discounted to today. Its length is its value.</div></div>
@@ -125,7 +124,7 @@ body:hover #help{opacity:.9}
 <div id="fail">This presentation needs WebGL. Please open it in a recent Chrome, Edge, Firefox or Safari.</div>
 </div>
 <div id="notes"></div>
-<div id="help">→ / space next · ← back · N notes · F full screen</div>
+<div id="help">→ / space next · ← back · N notes · F full screen · M music</div>
 <script>/**
  * @license
  * Copyright 2010-2021 Three.js Authors
@@ -1049,7 +1048,7 @@ body:hover #help{opacity:.9}
 const PX=[["12-30",20.2],["01-05",21.84],["01-06",21.68],["01-07",21.4],["01-08",21.06],["01-09",19.69],["01-12",19.69],["01-13",19.69],["01-14",19.61],["01-15",20.02],["01-16",19.63],["01-19",19.23],["01-20",19.16],["01-21",19.43],["01-22",19.61],["01-23",19.83],["01-26",19.59],["01-27",19.45],["01-28",19.97],["01-29",19.76],["01-30",19.81],["02-02",19.55],["02-03",19.88],["02-04",20.56],["02-05",20.44],["02-06",21.04],["02-09",21.44],["02-10",21.24],["02-11",21.16],["02-12",21.24],["02-13",20.8],["02-16",20.48],["02-17",20.48],["02-18",20.52],["02-19",20.36],["02-20",20.66],["02-23",20.4],["02-24",20.54],["02-25",20.56],["02-26",20.54],["02-27",20.52],["03-02",19.9],["03-03",19.06],["03-04",19.22],["03-05",18.57],["03-06",18.39],["03-09",18.22],["03-10",19],["03-11",18.48],["03-12",19.25],["03-13",18.71],["03-16",17.93],["03-17",18],["03-18",20.02],["03-19",19.67],["03-20",19.52],["03-23",20.14],["03-24",19.23],["03-25",20.1],["03-26",20.06],["03-27",19.62],["03-30",19.61],["03-31",20.18],["04-01",20.76],["04-02",20.44],["04-07",19.86],["04-08",20.6],["04-09",20.5],["04-10",21.2],["04-13",20.86],["04-14",21.66],["04-15",22.48],["04-16",23.4],["04-17",22.66],["04-20",22.2],["04-21",22.32],["04-22",22.54],["04-23",22.18],["04-24",21.62],["04-27",21.62],["04-28",22.1],["04-29",22.68],["04-30",22.76],["05-04",23.36],["05-05",23],["05-06",23.84],["05-07",23.46],["05-08",23.18],["05-11",22.84],["05-12",22.7],["05-13",22.8],["05-15",22.82],["05-18",22.42],["05-19",21.9],["05-20",21.94],["05-21",21.2],["05-22",21.3],["05-26",21.86],["05-27",22.04],["05-28",22.18],["05-29",22.86],["06-01",22.12],["06-02",22.62],["06-03",22.38],["06-04",22.62],["06-05",22.32],["06-08",21.88],["06-09",21.5],["06-10",21.5],["06-11",21.82],["06-12",22.18],["06-15",22.78],["06-16",22.74],["06-17",22.88],["06-18",23.08],["06-19",23],["06-22",23.68],["06-23",23.54],["06-24",23.82],["06-25",23.84],["06-26",23.1],["06-29",23.18],["06-30",23.24],["07-01",23.44],["07-02",24.56],["07-03",25.4],["07-06",25],["07-07",24.36],["07-08",23.76],["07-09",23.28],["07-10",23.08],["07-13",23.34],["07-14",22.82],["07-15",23.54],["07-16",23.48],["07-17",23.28],["07-20",22.88],["07-21",23.34],["07-22",23.68],["07-23",23.8],["07-24",23.68],["07-27",23.82],["07-28",24.28],["07-29",25],["07-30",25.08],["07-31",24.48],["08-03",24.94],["08-04",25.16],["08-05",24.9],["08-06",25],["08-07",25.06],["08-10",24.52],["08-11",24.14],["08-12",24.4],["08-13",24.26],["08-14",24.28],["08-17",23.82],["08-18",23.48],["08-19",23.44],["08-20",23.5],["08-21",24.28],["08-24",24.18],["08-25",24.52],["08-26",30.02],["08-27",31.42],["08-28",30.28],["08-31",29.84],["09-01",29.18],["09-02",29.72],["09-03",28.92],["09-04",29.54],["09-07",29.2],["09-08",29.32],["09-09",29.3],["09-10",28.66],["09-11",29.48],["09-14",28.84],["09-15",29.42],["09-16",29.7],["09-17",29.98],["09-18",29.78],["09-21",29.72],["09-22",30.16],["09-23",30.06],["09-24",29.66],["09-25",29.94],["09-28",29.86],["09-29",29.58],["09-30",30.48],["10-01",30.14],["10-02",30.68],["10-05",30.14],["10-06",30.78],["10-07",30.06],["10-08",29.56],["10-09",30.4],["10-12",30.26],["10-13",30.72],["10-14",30.66],["10-15",30.86],["10-16",31.16],["10-19",30.98],["10-20",31.32],["10-21",31.5],["10-22",30.9],["10-23",31.04],["10-26",31.74],["10-27",32.04],["10-28",32.02],["10-29",32.36],["10-30",32.34],["11-02",32.4],["11-03",32.12],["11-04",32],["11-05",31.94],["11-06",31.38],["11-09",31.76],["11-10",31.38],["11-11",31.62],["11-12",31.54],["11-13",30.88]];
 const $=id=>document.getElementById(id);
 const stage=$('stage');let SCALE=1;
-function fit(){SCALE=Math.min(innerWidth/1600,innerHeight/900);stage.style.transform=`translate(${(innerWidth-1600*SCALE)/2}px,${(innerHeight-900*SCALE)/2}px) scale(${SCALE})`;if(window.__r){const pr=Math.min(2,(devicePixelRatio||1)*SCALE);__r.setPixelRatio(pr);__r.setSize(1600,900,false);if(window.__c){__c.setPixelRatio(pr);__c.setSize(1600,900)}}}
+function fit(){SCALE=Math.min(innerWidth/1600,innerHeight/900);stage.style.transform=`translate(${(innerWidth-1600*SCALE)/2}px,${(innerHeight-900*SCALE)/2}px) scale(${SCALE})`;if(window.__r){window.__base=Math.min(1.5,(devicePixelRatio||1)*SCALE);const pr=window.__base*(window.__q||1);__r.setPixelRatio(pr);__r.setSize(1600,900,false);if(window.__c){__c.setPixelRatio(pr);__c.setSize(1600,900)}}}
 addEventListener('resize',fit);fit();
 let ok=true;try{if(!window.THREE)throw 0;const t=document.createElement('canvas');if(!(t.getContext('webgl2')||t.getContext('webgl')))throw 0}catch(e){ok=false;$('fail').style.display='grid'}
 if(ok){
@@ -1057,7 +1056,7 @@ const T=THREE,V=T.Vector3;
 const renderer=new T.WebGLRenderer({canvas:$('gl'),antialias:true,powerPreference:'high-performance'});window.__r=renderer;
 renderer.outputEncoding=T.sRGBEncoding;renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=0.92;
 const scene=new T.Scene();const FOG=0x0a1016;scene.background=new T.Color(0x060a0e);scene.fog=new T.FogExp2(FOG,0.0034);
-const camera=new T.PerspectiveCamera(40,16/9,0.6,3200);
+const camera=new T.PerspectiveCamera(40,16/9,0.6,950);
 let composer=null;
 if(T.EffectComposer&&T.UnrealBloomPass){composer=new T.EffectComposer(renderer);composer.addPass(new T.RenderPass(scene,camera));window.__bloom=new T.UnrealBloomPass(new T.Vector2(1600,900),0.55,0.5,0.86);composer.addPass(__bloom);window.__c=composer}
 fit();
@@ -1090,7 +1089,7 @@ const BODY=bodyMat();
 function glow(color=0xffffff,size=4,op=1){const s=new T.Sprite(new T.SpriteMaterial({map:glowTex,color,transparent:true,opacity:op,blending:T.AdditiveBlending,depthWrite:false,fog:true}));s.scale.set(size,size,1);return s}
 
 /* ---------- world: sky, mountains, ground, main line ---------- */
-const skyGroup=new T.Group();scene.add(skyGroup);
+const skyGroup=new T.Group();skyGroup.scale.setScalar(0.25);scene.add(skyGroup);
 {const g=new T.SphereGeometry(3000,32,16);const m=new T.ShaderMaterial({side:T.BackSide,depthWrite:false,fog:false,uniforms:window.__skyU={a:{value:new T.Color(.075,.105,.145)},b:{value:new T.Color(.012,.02,.03)}},vertexShader:'varying vec3 p;void main(){p=normalize(position);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:'uniform vec3 a;uniform vec3 b;varying vec3 p;void main(){float h=clamp(p.y,0.,1.);gl_FragColor=vec4(mix(a,b,pow(h,.45)),1.);}'});skyGroup.add(new T.Mesh(g,m));
  const n=1800,pos=new Float32Array(n*3);for(let i=0;i<n;i++){const th=Math.random()*6.283,ph=Math.acos(Math.random()*.9);pos[i*3]=2800*Math.sin(ph)*Math.cos(th);pos[i*3+1]=2800*Math.cos(ph)+60;pos[i*3+2]=2800*Math.sin(ph)*Math.sin(th)}
  const sg=new T.BufferGeometry();sg.setAttribute('position',new T.BufferAttribute(pos,3));skyGroup.add(new T.Points(sg,new T.PointsMaterial({color:0xcfd8e6,size:1.6,sizeAttenuation:false,fog:false,transparent:true,opacity:.8})));
@@ -1199,17 +1198,21 @@ const S=[];const O=k=>k*800;
 
 /* ---------- 0 intro: the boring slide breaks ---------- */
 const slideC=cvs(1600,900,()=>{});const slideTex=new T.CanvasTexture(slideC);slideTex.encoding=T.sRGBEncoding;
-function drawSlide(kind){const g=slideC.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,1600,900);g.fillStyle='#111';g.textBaseline='alphabetic';
+let slideKind='';function drawSlide(kind){if(kind===slideKind)return;slideKind=kind;const g=slideC.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,1600,900);g.fillStyle='#111';g.textBaseline='alphabetic';
  const foot=()=>{g.fillStyle='#ccc';g.fillRect(120,842,1360,1);g.fillStyle='#888';g.font='16px Arial';g.fillText('Group 5 · HSG SIM',120,868);g.textAlign='right';g.fillText('Financial Management, Fall 2026',1480,868);g.textAlign='left'};
  if(kind==='title'){g.font='bold 52px Arial';g.fillText('Stadler Rail',120,330);g.font='30px Arial';g.fillStyle='#333';g.fillText('Does the impressive share price increase of Stadler Rail',120,400);g.fillText('make financial sense?',120,442);g.font='22px Arial';g.fillStyle='#666';g.fillText('Group 5 · Financial Management · 07 December 2026',120,540);g.fillText('Martin Dahm, Hannah Saunders, Julien Humbert, Charles-Mathis Verbist, Sofia Nacheva, Lara Jetter',120,575)}
- if(kind==='agenda'){g.font='bold 44px Arial';g.fillText('Agenda',120,160);g.font='32px Arial';g.fillStyle='#222';['Share price performance','Business model and margins','Cash flow and financial health','Peer benchmarking','Valuation','Final assessment'].forEach((t,i)=>{g.fillText('•',140,262+i*78);g.fillText(t,180,262+i*78)})}
+ if(kind==='agenda'){g.font='bold 44px Arial';g.fillText('Agenda',120,160);g.font='32px Arial';g.fillStyle='#222';['Share price performance','Business model and margins','Cash flow and financial health','Peer benchmarking','Valuation','Final assessment'].forEach((t,i)=>{g.fillText('•',140,262+i*72);g.fillText(t,180,262+i*72)})}
+ if(kind==='agenda'){const X=900,Y=230,W=560,H=420;g.strokeStyle='#bfbfbf';g.lineWidth=1;g.strokeRect(X,Y,W,H);g.fillStyle='#595959';g.font='bold 20px Calibri, Arial';g.textAlign='center';g.fillText('Chart Title',X+W/2,Y+34);g.textAlign='left';
+  const bx=X+60,by=Y+340,bh=260;g.strokeStyle='#d9d9d9';for(let k=0;k<=5;k++){const y=by-k*bh/5;g.beginPath();g.moveTo(bx,y);g.lineTo(X+W-30,y);g.stroke();g.fillStyle='#8c8c8c';g.font='15px Calibri, Arial';g.textAlign='right';g.fillText(String(k*10),bx-8,y+5);g.textAlign='left'}
+  const s1=[3.2,2.5,3.5,4.5],s2=[2.4,4.4,1.8,2.8],s3=[2,2,3,5];['Category 1','Category 2','Category 3','Category 4'].forEach((c,i)=>{const cx=bx+20+i*112;[[s1,'#4472c4'],[s2,'#ed7d31'],[s3,'#a5a5a5']].forEach(([s,col],j)=>{g.fillStyle=col;const h=s[i]*bh/5;g.fillRect(cx+j*24,by-h,22,h)});g.fillStyle='#595959';g.font='15px Calibri, Arial';g.fillText(c,cx-4,by+24)});
+  [['#4472c4','Series 1'],['#ed7d31','Series 2'],['#a5a5a5','Series 3']].forEach(([col,t],i)=>{const lx=X+130+i*130;g.fillStyle=col;g.fillRect(lx,Y+H-36,12,12);g.fillStyle='#595959';g.font='15px Calibri, Arial';g.fillText(t,lx+18,Y+H-25)})}
  if(kind==='end'){g.font='bold 64px Arial';g.fillText('Any questions?',120,430);g.font='24px Arial';g.fillStyle='#666';g.fillText('Group 5 · Stadler Rail',120,490)}
  foot();slideTex.needsUpdate=true}
 drawSlide('title');
-const tiles=[];const TC=24,TR=14,TW=16/TC,TH=9/TR;
+const tiles=[];const TC=16,TR=9,TW=16/TC,TH=9/TR;const tileEdge=new T.MeshStandardMaterial({color:0xd9dde0,roughness:.7});
 const tileMat=new T.MeshBasicMaterial({map:slideTex,toneMapped:false,side:T.DoubleSide});{const mat=tileMat;
- for(let r=0;r<TR;r++)for(let c=0;c<TC;c++){const g=new T.PlaneGeometry(TW,TH);const uv=g.attributes.uv;const u0=c/TC,u1=(c+1)/TC,v0=r/TR,v1=(r+1)/TR;uv.setXY(0,u0,v1);uv.setXY(1,u1,v1);uv.setXY(2,u0,v0);uv.setXY(3,u1,v0);
-  const m=new T.Mesh(g,mat);const home=new V(-8+(c+.5)*TW,1.5+(r+.5)*TH,0);m.position.copy(home);scene.add(m);tiles.push({m,home,v:new V(),w:new V(),live:false,rest:false,from:null})}}
+ for(let r=0;r<TR;r++)for(let c=0;c<TC;c++){const g=new T.BoxGeometry(TW,TH,0.07);const uv=g.attributes.uv;const u0=c/TC,u1=(c+1)/TC,v0=r/TR,v1=(r+1)/TR;uv.setXY(16,u0,v1);uv.setXY(17,u1,v1);uv.setXY(18,u0,v0);uv.setXY(19,u1,v0);
+  const m=new T.Mesh(g,[tileEdge,tileEdge,tileEdge,tileEdge,mat,tileEdge]);const home=new V(-8+(c+.5)*TW,1.5+(r+.5)*TH,0);m.position.copy(home);scene.add(m);tiles.push({m,home,v:new V(),w:new V(),live:false,rest:false,from:null})}}
 {const g=new T.Group();boxM(17.2,0.45,0.6,M.dark,0,10.72,-0.4,g);boxM(17.2,0.45,0.6,M.dark,0,1.28,-0.4,g);[-8.38,8.38].forEach(x=>{boxM(0.45,9.9,0.6,M.dark,x,6,-0.4,g);boxM(0.7,12.5,0.7,M.steel,x*1.06,6.25,-0.6,g)});scene.add(g)}
 const leak=glow(0xfff2d6,26,0);leak.position.set(0,6,-2.5);scene.add(leak);
 const introGrp=new T.Group();introGrp.rotation.y=-Math.PI/2;scene.add(introGrp);
@@ -1229,7 +1232,7 @@ S.push({o:0,who:'Group 5',light:true,beats:3,arrive:{p:new V(26,10,40),t:new V(0
   if(b<2){tilesHome();drawSlide(b===0?'title':'agenda');leak.material.opacity=0;introHead=-200;trainOnLine(introTrain,-200,0);setCam(FILL.p,FILL.t,40);rig.drift=0;return}
   drawSlide('agenda');
   if(inst){tilesScattered();introHead=320;trainOnLine(introTrain,320,0);leak.material.opacity=0;setCam(new V(26,10,40),new V(0,3,-15),40);rig.drift=1;return}
-  rig.drift=0;
+  rig.drift=0;AUD.impact&&anim(1,()=>{AUD.impact();AUD.start()},{delay:1380});
   anim(1500,k=>{rig.shake=k*0.06;leak.material.opacity=k*0.9;leak.scale.setScalar(20+k*14);tiles.forEach(t=>{const s=1-k*0.05;t.m.scale.set(s,s,1);t.m.position.z=t.home.z+(Math.sin(t.home.x*7+t.home.y*3)*0.06*k)})},{e:easeIn});
   anim(6500,k=>{introHead=-25+k*300;trainOnLine(introTrain,introHead,0)},{delay:900,e:lin});
   anim(1,()=>{tiles.forEach(scatterTile);leak.material.opacity=0;rig.shake=0.12},{delay:1420});
@@ -1430,39 +1433,61 @@ S.push({o:O(4),who:'Julien · business model',beats:4,arrive:{p:cams4[0][0].clon
   if(b===3){poseTo(c[0],c[1],3200)}}});
 d4Write();
 
-/* ---------- 5 cash ---------- */
-straightTrack(O(5)-80,O(5)+80,8);
-const cSig=[[-45,0x3ccf8e,'Order signed<small>customer pays a down-payment: cash in</small>'],[0,0xf2b84b,'Built over 2–3 years<small>costs paid, nothing booked yet</small>'],[45,0xffffff,'Delivered<small>revenue and profit booked</small>']];
-cSig.forEach(([x,c,t])=>{signal(O(5)+x,12,c,null,6);label(5,t,new V(O(5)+x,9.2,12),{b:0,out:1})});
-boxM(4.5,3,4.5,M.dark,O(5)-45,1.5,17.5);{const g=glow(0x3ccf8e,9,.5);g.position.set(O(5)-45,3.4,17.5);scene.add(g)}
-const coinM=new T.MeshStandardMaterial({color:0xe0ae3c,metalness:.9,roughness:.25,emissive:0x5a3c05,emissiveIntensity:.6});const coins=[];for(let i=0;i<14;i++){const c=new T.Mesh(new T.CylinderGeometry(0.55,0.55,0.16,24),coinM);c.position.set(O(5)-45+(Math.random()-.5)*2,40,17.5+(Math.random()-.5)*2);c.rotation.set(Math.random(),Math.random(),Math.random());scene.add(c);coins.push(c)}
-label(5,'<span class="green">cash in</span>',new V(O(5)-45,5.2,17.5),{b:0,out:1});
-const cTrain=makeTrain([12,12],{});scene.add(cTrain);let cX=O(5)-58;trainOnLine(cTrain,cX,8);
-const CZ=-26,ZY=14;boxM(140,0.08,4,new T.MeshStandardMaterial({color:0x9fb3c6,transparent:true,opacity:.25,metalness:.2,roughness:.1}),O(5)-2,ZY,CZ);
-const gUp=new T.BoxGeometry(1.9,1,1.9);gUp.translate(0,.5,0);const gDn=new T.BoxGeometry(1.9,1,1.9);gDn.translate(0,-.5,0);
-const greyM=new T.MeshStandardMaterial({color:0x8a97a3,roughness:.5}),posM=new T.MeshStandardMaterial({color:0x1f9a62,emissive:0x0e6a40,emissiveIntensity:.35,roughness:.45}),negM=new T.MeshStandardMaterial({color:0xc0352a,emissive:0x8a1e16,emissiveIntensity:.35,roughness:.45});
-const EBIT=[191,151,194,156,224,205,183,101,161],CFO=[452,-193,-187,-206,503,441,905,286,-349],FCF=[-638,6,189,212,236,253,268],FCFy=['2025A','26E','27E','28E','29E','30E','31E'];
-const cBars1=[],cBars2=[];
-EBIT.forEach((v,i)=>{const x=O(5)-66+i*6.6;const a=new T.Mesh(gUp,greyM);a.position.set(x,ZY,CZ);a.userData.h=v*.012;cBars1.push(a);const c=CFO[i],b=new T.Mesh(c>0?gUp:gDn,c>0?posM:negM);b.position.set(x+2.2,ZY,CZ);b.userData.h=Math.abs(c)*.012;cBars1.push(b);scene.add(a,b);label(5,"<span style='font-size:18px'>'"+(17+i)+"</span>",new V(x+1.1,ZY-5.4,CZ+2),{b:1})});
-FCF.forEach((v,i)=>{const x=O(5)+14+i*6.2;const b=new T.Mesh(v>0?gUp:gDn,v>0?(i?posM:greyM):negM);b.position.set(x,ZY,CZ);b.userData.h=Math.max(.05,Math.abs(v)*.014);cBars2.push(b);scene.add(b);label(5,`<span class="cond ${v<0?'red':''}" style="font-size:22px">${v}</span>`,v>0?new V(x,ZY+v*.014+1.4,CZ+1):new V(x+1.6,ZY-Math.abs(v)*.014*0.55,CZ+1),{b:2,cls:v>0?'':'l'});label(5,`<span style="font-size:16px">${FCFy[i]}</span>`,new V(x,v<0?ZY+1.2:ZY-1.3,CZ+2),{b:2})});
-label(5,'<span class="dim" style="font-weight:500">profit (EBIT) grey · operating cash flow green/red · CHF m</span>',new V(O(5)-38,ZY+13.5,CZ),{b:1});
-label(5,'<span class="dim" style="font-weight:500">free cash flow, team forecast, CHF m</span>',new V(O(5)+32.6,ZY+13.5,CZ),{b:2});
-function cBarsSet(arr,v){arr.forEach(b=>b.scale.set(1,Math.max(0.001,b.userData.h*v),1))}
-function cBarsGrow(arr){arr.forEach((b,i)=>anim(1100,k=>b.scale.set(1,Math.max(0.001,b.userData.h*k),1),{delay:i*90,e:easeOut}))}
-cBarsSet(cBars1,0);cBarsSet(cBars2,0);
-const cCams=[null,[new V(O(5)-38,ZY+8,CZ+57),new V(O(5)-38,ZY+4,CZ)],[new V(O(5)+32,ZY+7,CZ+54),new V(O(5)+32,ZY+3.5,CZ)],[new V(O(5)-7,ZY+12,CZ+104),new V(O(5)-7,ZY+4,CZ)]];
-function coinsReset(){coins.forEach(c=>{c.position.y=40;c.visible=true})}
-S.push({o:O(5),who:'Lara · cash flow',beats:4,arrive:{p:new V(O(5)-80,9,40),t:new V(O(5)-45,3,10)},
- notes:['Lara: one train, three moments. When an order is signed, the customer pays a down-payment: cash comes in. Then Stadler builds for two to three years, paying costs but booking nothing. Revenue and profit are booked only on delivery. Cash and profit run on different clocks.','So profit is positive every single year, but operating cash flow swings with down-payments: negative in 2018 to 2020 and in 2025. Over 2017 to 2025 cash equals 1.06 times profit. It does arrive, just years later.','Our forecast: free cash flow around zero in 2026, then clearly positive from 2027, driven by higher margins and capex falling to CHF 200m, not by down-payments.','The main risk: fewer down-payments. If working capital went back to zero, about CHF 324m would be tied up.'],
- reset(){coinsReset();cX=O(5)-58;trainOnLine(cTrain,cX,8);cBarsSet(cBars1,0);cBarsSet(cBars2,0);$('cashTitle').textContent='Profit is booked on delivery. Cash arrives at the order.';$('cashSub').textContent='One train, three moments'},
- enter(b,inst){$('cashTitle').textContent=b?'Profit every year; cash only when customers pay':'Profit is booked on delivery. Cash arrives at the order.';$('cashSub').textContent=['One train, three moments','Profit vs. operating cash flow, 2017–25','2026–31: free cash flow turns positive','2026–31: free cash flow turns positive'][b];
-  if(b===0){if(inst){coins.forEach(c=>c.position.y=3.2);cX=O(5)+52;trainOnLine(cTrain,cX,8);setCam(new V(cX+2,6.5,30),new V(cX+6,3,8));return}
-   coinsReset();coins.forEach((c,i)=>anim(1100,k=>{c.position.y=40-36.8*k;c.rotation.x+=0.2},{delay:300+i*90,e:easeIn}));
-   follow(()=>[new V(cX-4,6.5,30),new V(cX+6,3,8)],.06,0);anim(6200,k=>{cX=O(5)-58+k*110;trainOnLine(cTrain,cX,8)},{delay:1800});return}
-  coins.forEach(c=>c.position.y=3.2);cX=O(5)+400;trainOnLine(cTrain,cX,8);
-  const c=cCams[b];inst?setCam(c[0],c[1]):poseTo(c[0],c[1],2600);
-  if(inst){cBarsSet(cBars1,1);cBarsSet(cBars2,b>=2?1:0);return}
-  if(b===1)cBarsGrow(cBars1);if(b===2)cBarsGrow(cBars2)}});
+/* ---------- 5 cash: profit is steady, cash is a rollercoaster ---------- */
+const X5=O(5),Z0=13,YX=i=>X5-112+i*16,ZP=-5,ZC=5,KA=0.024,KC=0.0125;
+const EB=[191,151,194,156,224,205,183,101,161],CF=[452,-193,-187,-206,503,441,905,286,-349];
+const EBf=[161,281,315,338,364,381,394],FCf=[-349,6,163,188,212,230,245];
+const cum=a=>{let s=0;return a.map(v=>s+=v)};const EBc=cum(EB),CFc=cum(CF);
+// water = zero line
+{const wtex=new T.CanvasTexture(cvs(256,256,g=>{g.fillStyle='#0c2230';g.fillRect(0,0,256,256);for(let i=0;i<160;i++){g.strokeStyle=`rgba(120,190,230,${Math.random()*.12})`;g.lineWidth=1;g.beginPath();const y=Math.random()*256;g.moveTo(Math.random()*256,y);g.lineTo(Math.random()*256,y+Math.random()*2);g.stroke()}}));wtex.wrapS=wtex.wrapT=T.RepeatWrapping;wtex.repeat.set(14,5);
+ const w=new T.Mesh(new T.PlaneGeometry(290,120),new T.MeshStandardMaterial({map:wtex,color:0x6f9ab3,transparent:true,opacity:.62,metalness:.85,roughness:.18,emissive:0x05121b,depthWrite:false}));w.rotation.x=-Math.PI/2;w.position.set(X5,Z0,-8);w.renderOrder=2;scene.add(w);window.__water5=wtex;
+ scene.add(boxM(290,0.06,0.06,new T.MeshBasicMaterial({color:0x8fd3ff}),X5,Z0+0.03,12));
+ const deep=new T.Mesh(new T.PlaneGeometry(290,120),new T.MeshBasicMaterial({color:0x0d0a10}));deep.rotation.x=-Math.PI/2;deep.position.set(X5,0.05,-8);scene.add(deep);
+ for(let i=0;i<8;i++){const g=glow(0xe5463a,26,.08);g.position.set(X5-120+i*34,3,-12);scene.add(g)}
+ label(5,'<span style="color:#8fd3ff;font-weight:600">0</span><small>above: cash in · below: cash out</small>',new V(YX(-1.2),Z0+0.6,12),{b:0,cls:'r'})}
+function track5(vals,k,z,yr0,rail,prev){const pts=[prev!==undefined?new V(YX(yr0-1),prev*k,z):new V(YX(yr0)-12,0,z)];vals.forEach((v,i)=>pts.push(new V(YX(yr0+i),v*k,z)));pts.push(new V(YX(yr0+vals.length-1)+4,vals[vals.length-1]*k,z));
+ const cv=new T.CatmullRomCurve3(pts,false,'centripetal');const g=new T.Group();g.position.y=Z0;scene.add(g);curveTrack(cv,g);
+ if(rail)g.traverse(o=>{if(o.isMesh&&o.material===M.rail)o.material=rail});
+ vals.forEach((v,i)=>{const h=Math.abs(v*k);if(h<0.05)return;const m=boxM(0.18,h,0.18,v<0?new T.MeshStandardMaterial({color:0xe5463a,emissive:0xe5463a,emissiveIntensity:.6}):M.steel,YX(yr0+i),v*k/2,z,g)});
+ const wc=new T.CatmullRomCurve3(pts.map(p=>p.clone().add(new V(0,Z0,0))),false,'centripetal');return{g,cv,wc,L:wc.getLength()}}
+const profitRail=new T.MeshStandardMaterial({color:0xdfe6ec,metalness:.9,roughness:.25}),cashRail=new T.MeshStandardMaterial({color:0xf2b84b,emissive:0xb87a10,emissiveIntensity:.6,metalness:.6,roughness:.3}),fcRail=new T.MeshStandardMaterial({color:0x3ccf8e,emissive:0x1f9c66,emissiveIntensity:.7,metalness:.6,roughness:.3});
+const tP=track5(EB,KA,ZP,0,profitRail),tC=track5(CF,KA,ZC,0,cashRail),tPc=track5(EBc,KC,ZP,0,profitRail),tCc=track5(CFc,KC,ZC,0,cashRail),tPf=track5(EBf,KA,ZP,8,profitRail,101),tCf=track5(FCf,KA,ZC,8,fcRail,286);
+[tPc,tCc].forEach(t=>t.g.scale.y=0.001);[tPf,tCf].forEach(t=>{t.g.visible=false});
+// zones (why)
+const zones5=[[1,3,0xe5463a,'Down-payments shrink','debt rises from 0.2 to 1.5bn'],[4,7,0x3ccf8e,'Down-payments grow','customers prepay 1.5bn, debt –610m'],[8,8,0xe5463a,'Shrink again','about 600m of savings used']].map(([a,b,col,t,s])=>{const w=YX(b)-YX(a)+12;const m=new T.Mesh(new T.PlaneGeometry(w,34),new T.MeshBasicMaterial({color:col,transparent:true,opacity:0,depthWrite:false,blending:T.AdditiveBlending}));m.position.set((YX(a)+YX(b))/2,Z0+4,-16);scene.add(m);
+ const L=label(5,`<span style="color:#${col.toString(16).padStart(6,'0')};font-weight:700">${t}</span><small>${s}</small>`,new V((YX(a)+YX(b))/2,Z0+24,-16),{b:2,out:3});return{m,L}});
+// labels
+const yl5=[];['2017','18','19','20','21','22','23','24','2025','26E','27E','28E','29E','30E','2031E'].forEach((y,i)=>yl5.push(label(5,`<span class="dim" style="font-weight:600">${y}</span>`,new V(YX(i),Z0+0.3,13.5),{b:0,out:i>=9?99:99})));
+yl5.slice(9).forEach(L=>L.hidden=true);
+const l5a=label(5,'<span class="cond" style="font-size:24px">EBIT 100–224m</span><small>profitable every year</small>',new V(YX(4),Z0+224*KA+3,ZP),{b:0,out:1});
+const l5b=label(5,'<span class="cond amber" style="font-size:26px">+905m</span><small>operating cash 2023</small>',new V(YX(6),Z0+905*KA+2.4,ZC),{b:0,out:1});
+const l5c=label(5,'<span class="cond red" style="font-size:26px">–349m</span><small>2025</small>',new V(YX(8)+3,Z0-349*KA-1,ZC),{b:0,out:1,cls:'l'});
+const l5d=label(5,'<span class="cond" style="font-size:26px">1.57bn</span><small>profit 2017–25</small>',new V(YX(8)+12,Z0+1566*KC+0.5,ZP),{b:1,out:2,cls:'l'});
+const l5e=label(5,'<span class="cond amber" style="font-size:26px">1.65bn</span><small>operating cash 2017–25 · 1.06×</small>',new V(YX(8)+12,Z0+1652*KC+3.4,ZC),{b:1,out:2,cls:'l'});
+const l5f=label(5,'<span class="cond green" style="font-size:24px">160–245m a year</span><small>free cash flow 2027–31E, after capex</small>',new V(YX(12),Z0+212*KA+4,ZC),{b:3});
+const l5g=label(5,'<span class="cond" style="font-size:22px">6m</span><small>2026E: the tight year</small>',new V(YX(9),Z0+2.4,ZC+2),{b:3});
+// trains
+function mini5(stripe){const t=makeTrain([10,10],{stripe});t.userData.cars.forEach(c=>{c.scale.setScalar(.45);c.userData.off*=.45});t.userData.len*=.45;scene.add(t);return t}
+const trP=mini5(M.whiteE),trC=mini5(M.amberE);const hl5=[glow(0xfff1c8,6,0),glow(0xfff1c8,6,0)];hl5.forEach(h=>scene.add(h));
+let s5=[0,0];function place5(tp,tc,k){[[trP,tp],[trC,tc]].forEach(([tr,t],i)=>{const s=Math.max(tr.userData.len+0.5,t.L*k);s5[i]=s;trainOnCurve(tr,t.wc,s,t.L,0);const p=t.wc.getPointAt(Math.min(1,(s+.4)/t.L));hl5[i].position.copy(p).add(new V(0,.8,0))})}
+function hide5(v){trP.visible=trC.visible=v;hl5.forEach(h=>h.material.opacity=v?.7:0)}
+const c5follow=()=>{const p=tC.wc.getPointAt(Math.min(1,s5[1]/tC.L));return[new V(p.x-20,Z0+9,44),new V(p.x+12,Z0+5,0)]};
+const cams5=[[new V(X5-136,Z0+5,40),new V(X5-90,Z0+4,0)],[new V(X5-30,Z0+16,118),new V(X5-30,Z0+9,0)],[new V(X5-44,Z0+16,104),new V(X5-44,Z0+6,-6)],[new V(X5+38,Z0+15,124),new V(X5+38,Z0+6,0)]];
+function set5(b){const cumOn=b===1;tP.g.scale.y=tC.g.scale.y=cumOn?0.001:1;tPc.g.scale.y=tCc.g.scale.y=cumOn?1:0.001;[tPf,tCf].forEach(t=>{t.g.visible=b>=3;t.g.scale.x=1});zones5.forEach(z=>z.m.material.opacity=b===2?.13:0);yl5.slice(9).forEach(L=>L.hidden=b<3)}
+const T5=[['Profit is steady. Cash is a rollercoaster.','EBIT (white) vs. operating cash flow (amber), CHF m, 2017–25. The water line is zero.'],['Over nine years, it is the same money','Cumulative 2017–25: profit 1.57bn, operating cash 1.65bn. Cash arrives, just in other years.'],['The swings are customer down-payments','Stadler builds trains with its customers\' advance payments. When they shrink, cash flows out.'],['2026–31: cash from the business itself','Team forecast: free cash flow after capex (green). 2026 is tight, then 160–245m a year.']];
+S.push({o:O(5),who:'Lara · cash flow',beats:4,arrive:{p:cams5[0][0].clone(),t:cams5[0][1].clone()},sky:[0x14283a,0x04080d],
+ notes:['Lara: two trains, two tracks. The white track is profit: EBIT between 100 and 224 million francs, every single year. The amber track is operating cash flow. Above the water, cash comes in; below, it goes out. Plus 905 million in 2023, minus 349 million in 2025.','Now add it up. Over nine years, profit was 1.57 billion and operating cash 1.65 billion: 1.06 francs of cash per franc of profit. Same money. It just arrives in different years.','Why? Customer down-payments. 2018 to 2020 they shrank, and debt rose from 0.2 to 1.5 billion. 2021 to 2024 customers prepaid almost 1.5 billion, and Stadler repaid 610 million of debt. In 2025 they shrank again and about 600 million of savings were used.','Our forecast, in green, is free cash flow after capex. 2026 is tight, about 6 million. Then 160 to 245 million a year, for the first time from the business itself, not from prepayments. Main risk: if down-payments shrink, about 324 million could flow out.'],
+ update(dt){if(window.__water5)__water5.offset.x+=dt*0.01},
+ reset(){set5(0);hide5(false);place5(tP,tC,0);$('cashTitle').textContent=T5[0][0];$('cashSub').textContent=T5[0][1]},
+ enter(b,inst){const c=cams5[b];$('cashTitle').textContent=T5[b][0];$('cashSub').textContent=T5[b][1];
+  if(inst){set5(b);if(b===1){hide5(false)}else{hide5(true);b>=3?place5(tPf,tCf,1):place5(tP,tC,1)}const cc=b===0?cams5[1]:c;setCam(cc[0],cc[1]);return}
+  if(b===0){set5(0);hide5(true);place5(tP,tC,0);poseTo(c[0],c[1],2000);anim(1,()=>follow(c5follow,.035),{delay:1600});anim(9000,k=>place5(tP,tC,k),{delay:900,e:p=>p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2});anim(1,()=>poseTo(cams5[1][0],cams5[1][1],2600),{delay:10200})}
+  if(b===1){poseTo(c[0],c[1],2200);hide5(false);anim(1400,k=>{tP.g.scale.y=tC.g.scale.y=Math.max(.001,1-k)},{e:easeIn});anim(1800,k=>{tPc.g.scale.y=tCc.g.scale.y=Math.max(.001,k)},{delay:1300,e:p=>{const s=1.5;return 1+(s+1)*Math.pow(p-1,3)+s*Math.pow(p-1,2)}})}
+  if(b===2){anim(1200,k=>{tPc.g.scale.y=tCc.g.scale.y=Math.max(.001,1-k)},{e:easeIn});anim(1600,k=>{tP.g.scale.y=tC.g.scale.y=Math.max(.001,k)},{delay:1100,e:easeOut});
+   poseTo(new V(YX(2),Z0+1.5,30),new V(YX(2)+6,Z0-2,0),2400);zones5.forEach((z,i)=>anim(900,k=>z.m.material.opacity=.13*k,{delay:2200+i*700}));anim(1,()=>poseTo(c[0],c[1],3200),{delay:3400});anim(1,()=>{hide5(true);place5(tP,tC,1)},{delay:2600})}
+  if(b===3){zones5.forEach(z=>anim(600,k=>z.m.material.opacity=.13*(1-k)));poseTo(c[0],c[1],3000);[tPf,tCf].forEach(t=>{t.g.visible=true;t.g.scale.x=.001;t.g.position.x=YX(8)*(1-.001)});
+   anim(2200,k=>[tPf,tCf].forEach(t=>{const s=Math.max(.001,k);t.g.scale.x=s;t.g.position.x=YX(8)*(1-s)}),{delay:600,e:easeOut});anim(1,()=>yl5.slice(9).forEach(L=>L.hidden=false),{delay:1200});
+   hide5(true);anim(6000,k=>place5(tPf,tCf,k),{delay:2600,e:p=>p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2})}}});
 
 /* ---------- 6 peers ---------- */
 const PEERS=[['Stadler',40,4.0],['Talgo',39.2,3.1],['Newag',36,20.8],['Wabtec Transit',18.4,15.1],['CAF Railway',3,5.3],['Alstom',3,-4.2]];
@@ -1624,42 +1649,75 @@ S.push({o:O(9),who:'Charles · t0 vs t1',beats:4,arrive:{p:cams9[0][0].clone(),t
    [[sp1,1700],[sp2,3000]].forEach(([s,dl])=>{anim(1,()=>{s.visible=true;s.position.y=s.userData.home.y+40},{delay:dl});anim(1000,k=>s.position.y=s.userData.home.y+40*(1-k),{delay:dl,e:easeIn});anim(1,()=>{rig.shake=.22},{delay:dl+1000});anim(1,()=>{rig.shake=0},{delay:dl+1300})})}
   if(b===3){bPlace(0);anim(500,k=>bHead.material.opacity=.8*k);follow(bFollow,.05);anim(7500,k=>bPlace((bL-60)*k),{e:p=>p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2});anim(1,()=>poseTo(c[0],c[1],2600),{delay:7600})}}});
 
-/* ---------- 10 football field ---------- */
-const FX=v=>O(10)+(v-35)*4,FZ=k=>-k*9,FY=5;
-const FR=[['DCF, WACC 8.2% to 6.2%','base forecast',28.93,41.70,0x2fb07a,2],['DCF scenarios, WACC 7.2%','bear to bull',25.09,40.71,0x2fb07a,2],['Peer multiples, P/E 2027','Hannah',18.13,28.47,0xe0a030,1],['Analyst target, Aug to Nov','LSEG I/B/E/S average',22.40,30.33,0x7491ad,0],['2026 trading range','Sofia · LSEG',17.93,32.40,0x7491ad,0]];
-scene.add(boxM(178,0.16,50,new T.MeshBasicMaterial({color:0x0a0e12}),O(10),0.12,-18));
-for(let v=15;v<=55;v+=5){scene.add(boxM(v%10?0.22:0.34,0.06,48,new T.MeshBasicMaterial({color:v%10?0x1f2831:0x34404c}),FX(v),0.24,-18));label(10,`<span class="cond" style="font-size:24px">${v}</span>`,new V(FX(v),0.2,8.5),{b:0})}
-
-const fPlat=FR.map(([n,s,a,b,col,bt],k)=>{const g=new T.Group();const w=FX(b)-FX(a),cx=(FX(a)+FX(b))/2;
- const top=new T.MeshBasicMaterial({color:new T.Color(col).convertSRGBToLinear()});
- boxM(w,0.9,4.2,M.concreteDark,cx,FY,0,g);boxM(w,0.12,4.2,top,cx,FY+0.51,0,g);
- const edge=new T.MeshStandardMaterial({color:col,emissive:col,emissiveIntensity:1.4});boxM(0.3,0.16,4.4,edge,FX(a),FY+0.55,0,g);boxM(0.3,0.16,4.4,edge,FX(b),FY+0.55,0,g);
- [FX(a)+0.6,FX(b)-0.6].forEach(x=>boxM(0.5,FY,0.5,M.steel,x,FY/2-0.45,0,g));
- g.position.set(0,0,FZ(k));g.scale.y=0.001;scene.add(g);
- for(const[bb,oo]of[[bt,bt+1],[4,99]]){label(10,`${n} <span style="font-weight:400;color:#c3ccd4;font-size:15px">· ${s}</span>`,new V(FX(a),FY+0.7,FZ(k)-3.1),{b:bb,out:oo,cls:'l'});
- label(10,`<span class="cond" style="font-size:22px">${a.toFixed(2)}</span>`,new V(FX(a)-1,FY+0.6,FZ(k)),{b:bb,out:oo,cls:'r'});
- label(10,`<span class="cond" style="font-size:22px">${b.toFixed(2)}</span>`,new V(FX(b)+1,FY+0.6,FZ(k)),{b:bb,out:oo,cls:'l'})};return{g,bt}});
-const beacon=boxM(0.5,1,0.5,new T.MeshStandardMaterial({color:0x2fb07a,emissive:0x2fb07a,emissiveIntensity:.8}),FX(34.28),FY+0.6,FZ(0.5));scene.add(beacon);beacon.geometry.translate(0,0.5,0);beacon.scale.y=0.001;
-const lBase=label(10,'<span class="green">Base case 34.28</span>',new V(FX(34.28),FY+9.5,FZ(0.5)),{b:2,out:3});
-const fx=FX(30.88);const fTrack=new T.Group();fTrack.rotation.y=-Math.PI/2;fTrack.position.set(fx,0,0);scene.add(fTrack);straightTrack(-420,420,0,fTrack);
-const fTrain=makeTrain([12,12,12],{stripe:M.redE});const fTG=new T.Group();fTG.rotation.y=-Math.PI/2;fTG.position.set(fx,0,0);fTG.add(fTrain);scene.add(fTG);let fHead=-170;trainOnLine(fTrain,fHead,0);
-const fLaser=boxM(1.0,0.2,1,new T.MeshStandardMaterial({color:0xd62a1f,emissive:0xc4160c,emissiveIntensity:.6}),fx,FY+0.75,0);scene.add(fLaser);fLaser.geometry.translate(0,0,0.5);fLaser.position.z=-44;fLaser.scale.z=0.001;
-const fGlow=new T.Mesh(new T.PlaneGeometry(1,1),new T.MeshBasicMaterial({color:0xe5463a,transparent:true,opacity:.0,depthWrite:false,blending:T.AdditiveBlending,side:T.DoubleSide}));fGlow.rotation.y=Math.PI/2;fGlow.scale.set(52,FY+0.8,1);fGlow.position.set(fx,(FY+0.8)/2,-18);
-const lPrice=label(10,'<span class="red cond" style="font-size:30px">Share price 30.88</span><small>13 Nov 2026</small>',new V(fx+1.2,FY+1,-41),{b:3,cls:'l'});lPrice.hidden=true;
-function fRise(k,v){fPlat[k].g.scale.y=Math.max(.001,v)}
-function fieldState(b){FR.forEach((r,k)=>fRise(k,b>=r[5]?1:0));beacon.scale.y=b>=2?9:.001;fHead=b>=3?150:-170;trainOnLine(fTrain,fHead,0);fLaser.scale.z=b>=3?52:.001;fTG.visible=b===3;fTrack.visible=b<4;lPrice.hidden=b<3}
-const fCams=[[new V(FX(25)-24,11,-4),new V(FX(25),FY,-32)],[new V(FX(23)-26,12,10),new V(FX(23),FY,-18)],[new V(FX(44)+30,13,22),new V(FX(44),FY,-6)],[new V(fx+8,3.2,36),new V(fx-1,4,-12)],[new V(O(10)+2,136,-6),new V(O(10)+2,0,-17)]];
-S.push({o:O(10),who:'Charles · football field',beats:5,arrive:{p:new V(FX(15)-60,8,24),t:new V(FX(20),FY,-30)},
- notes:['Now all methods on one field, an axis from 15 to 55 francs per share. First the market itself: the 2026 trading range, 17.93 to 32.40, and the average analyst target, which moved from 22.40 in August to 30.33 in November, following the price.','Peer multiples, Hannah\'s work: CHF 18 to 28.','Our DCF: 25 to 41 across bear and bull scenarios, 29 to 42 across discount rates from 8.2 down to 6.2 percent. Base case 34.3.','And here comes the market: the share price on 13 November, CHF 30.88.','From above, the classic football field. Every method overlaps the price: the rally brought Stadler to about fair value. Only the DCF base case sits a little higher, and only if the margin recovery to 6 percent comes through.'],
- reset(){fieldState(0);$('fieldTitle').textContent='Five ways to value Stadler';$('fieldSub').textContent='Each platform is a range of value per share, CHF'},
- enter(b,inst){const c=fCams[b];$('fieldTitle').textContent=b>=4?'All methods meet around today\'s price':'Five ways to value Stadler';$('fieldSub').textContent=b>=4?'Value ranges by method, CHF per share · red = share price on 13 Nov':'Each platform is a range of value per share, CHF';
+/* ---------- 10 football field: a real stadium ---------- */
+const X10=O(10),FX=v=>X10+(v-35)*4.2,PW10=86,PZ10=-14;
+// pitch: mown stripes every CHF 5, yard lines, numbers
+{const cw=2048,ch=1024,gx=cvs(cw,ch,g=>{const x=v=>(v-10)/50*cw;for(let v=10;v<60;v+=5){g.fillStyle=((v/5)%2)?'#2f6b34':'#28602d';g.fillRect(x(v),0,x(v+5)-x(v)+1,ch)}
+  const im=g.getImageData(0,0,cw,ch),dd=im.data;for(let i=0;i<dd.length;i+=4){const n=(Math.random()-.5)*18;dd[i]+=n;dd[i+1]+=n*1.2;dd[i+2]+=n*.6}g.putImageData(im,0,0);
+  g.strokeStyle='rgba(255,255,255,.92)';g.lineWidth=7;g.strokeRect(x(15),40,x(55)-x(15),ch-80);
+  for(let v=15;v<=55;v+=5){g.lineWidth=v%10===0?7:5;g.beginPath();g.moveTo(x(v),40);g.lineTo(x(v),ch-40);g.stroke()}
+  for(let v=15;v<55;v+=1){if(v%5===0)continue;g.lineWidth=3;[[60,90],[ch*.36,ch*.36+24],[ch*.64-24,ch*.64],[ch-90,ch-60]].forEach(([a,b])=>{g.beginPath();g.moveTo(x(v),a);g.lineTo(x(v),b);g.stroke()})}
+  g.fillStyle='rgba(255,255,255,.9)';g.font='bold 74px Arial';g.textAlign='center';for(let v=20;v<=50;v+=5){g.save();g.translate(x(v),ch-150);g.fillText(String(v),0,0);g.restore();g.save();g.translate(x(v),150);g.rotate(Math.PI);g.fillText(String(v),0,0);g.restore()}
+  g.fillStyle='#1d3c6e';g.fillRect(x(10),40,x(15)-x(10)-4,ch-80);g.fillStyle='#7a1f1f';g.fillRect(x(55)+4,40,x(60)-x(55)-4,ch-80);g.fillStyle='rgba(255,255,255,.85)';g.font='bold 96px Arial';
+  g.save();g.translate(x(12.5),ch/2);g.rotate(-Math.PI/2);g.fillText('CHEAP',0,30);g.restore();g.save();g.translate(x(57.5),ch/2);g.rotate(Math.PI/2);g.fillText('RICH',0,30);g.restore()});
+ const tx=new T.CanvasTexture(gx);tx.anisotropy=8;tx.encoding=T.sRGBEncoding;
+ const pitch=new T.Mesh(new T.PlaneGeometry(FX(60)-FX(10),PW10),new T.MeshStandardMaterial({map:tx,roughness:.95}));pitch.rotation.x=-Math.PI/2;pitch.position.set(FX(35),0.12,PZ10);scene.add(pitch);
+ scene.add(boxM(FX(60)-FX(10)+30,0.1,PW10+30,new T.MeshStandardMaterial({color:0x1c3a22,roughness:1}),FX(35),0.06,PZ10));
+ // goal posts
+ [[FX(10)+1,1],[FX(60)-1,-1]].forEach(([x])=>{const ym=new T.MeshStandardMaterial({color:0xf2d230,emissive:0x5a4a08,emissiveIntensity:.5,metalness:.4});scene.add(boxM(0.5,6,0.5,ym,x,3,PZ10));scene.add(boxM(0.4,0.4,10,ym,x,6,PZ10));[-5,5].forEach(dz=>scene.add(boxM(0.3,11,0.3,ym,x,11.5,PZ10+dz)))});
+ // stands with crowd
+ const standM=new T.MeshStandardMaterial({color:0x2a3138,roughness:.8}),seatC=[0x1d3c6e,0x7a1f1f,0xd9dde0,0x3ccf8e,0xf2b84b,0x4a5563,0x8a97a3,0xc0352a];
+ const NCROWD=5200,cr=new T.InstancedMesh(new T.BoxGeometry(0.55,0.9,0.45),new T.MeshStandardMaterial({roughness:.8}),NCROWD),mm=new T.Matrix4(),q=new T.Quaternion(),col=new T.Color();let ci=0;
+ const gapX=FX(30.88);
+ const stand=(z0,dir,x0,x1)=>{for(let r=0;r<12;r++){const y=1.2+r*1.05,z=z0+dir*(r*1.6);scene.add(boxM(x1-x0,0.6,1.6,standM,(x0+x1)/2,y-0.3,z));
+   for(let x=x0+0.6;x<x1-0.4&&ci<NCROWD;x+=0.75){if(Math.random()<.18)continue;col.setHex(seatC[(Math.random()*seatC.length)|0]);mm.compose(new V(x+(Math.random()-.5)*.2,y+0.45,z-dir*0.2),q,new V(1,0.85+Math.random()*.4,1));cr.setMatrixAt(ci,mm);cr.setColorAt(ci,col);ci++}}
+  scene.add(boxM(x1-x0,1.6,0.4,new T.MeshStandardMaterial({color:0x0d1318}),(x0+x1)/2,0.8,z0-dir*1))};
+ const zN=PZ10+PW10/2+8,zS=PZ10-PW10/2-8;
+ stand(zN,1,FX(8),gapX-5);stand(zN,1,gapX+5,FX(62));stand(zS,-1,FX(8),gapX-5);stand(zS,-1,gapX+5,FX(62));
+ cr.count=ci;scene.add(cr);
+ // roof edge + ad boards
+ [zN,zS].forEach((z,j)=>{const dir=j?-1:1;scene.add(boxM(FX(62)-FX(8),0.5,22,new T.MeshStandardMaterial({color:0x161c22,metalness:.6}),FX(35),15.8,z+dir*9));
+  const ad=new T.Mesh(new T.PlaneGeometry(FX(58)-FX(12),1.3),new T.MeshBasicMaterial({map:new T.CanvasTexture(cvs(2048,64,g=>{g.fillStyle='#0b0f14';g.fillRect(0,0,2048,64);g.font='bold 40px Arial';g.textBaseline='middle';const w=['GROUP 5','FINANCIAL MANAGEMENT','HSG','DCF','MULTIPLES','FOOTBALL FIELD'];let x=20,k=0;while(x<2048){g.fillStyle=k%2?'#3ccf8e':'#eef0ea';g.fillText(w[k%w.length],x,34);x+=g.measureText(w[k%w.length]).width+70;k++}}))}));
+  ad.position.set(FX(35),0.75,z-dir*3.2);if(j)ad.rotation.y=Math.PI;scene.add(ad)});
+ // floodlights
+ [[FX(8),zN+16],[FX(62),zN+16],[FX(8),zS-16],[FX(62),zS-16]].forEach(([x,z])=>{scene.add(boxM(0.9,34,0.9,M.steel,x,17,z));const pan=boxM(7,4,0.6,M.dark,x,35,z);pan.lookAt(FX(35),0,PZ10);scene.add(pan);
+  for(let i=0;i<6;i++){const g=glow(0xfff6e0,7,.85);g.position.set(x+(i%3-1)*2,34+(i>2?1.2:-1.2),z);scene.add(g)}const big=glow(0xfff1d8,34,.06);big.position.set(x,34,z);scene.add(big)});
+ const hemi=new T.PointLight(0xfff4e0,0.6,260,1.4);hemi.position.set(FX(35),60,PZ10);scene.add(hemi)}
+// value lanes
+const LZ=k=>PZ10-27+k*10.8;
+const FR=[['2026 trading range','Sofia · LSEG',17.93,32.40,0x7fa6c8,0],['Analyst price targets','Aug to Nov · LSEG',22.40,30.33,0x7fa6c8,0],['P/E 2027E vs. peers','Hannah',18.13,28.47,0xf2b84b,1],['EV/EBIT 2027E vs. peers','Hannah',19.59,32.50,0xf2b84b,1],['DCF, WACC 8.2% to 6.2%','Charles',28.93,41.70,0x3ccf8e,2],['DCF scenarios, bear to bull','Charles',25.09,40.71,0x3ccf8e,2]];
+const lanes=FR.map(([n,s,a,b,col,bt],k)=>{const g=new T.Group();const len=FX(b)-FX(a);
+ const body=new T.Mesh(new T.BoxGeometry(1,0.5,4.2),new T.MeshStandardMaterial({color:new T.Color(col).multiplyScalar(.55),emissive:col,emissiveIntensity:.12,roughness:.5,metalness:.1}));body.position.set(0.5,0.25,0);g.add(body);
+ const top=new T.Mesh(new T.BoxGeometry(1,0.06,4.6),new T.MeshBasicMaterial({color:new T.Color(col).convertSRGBToLinear()}));top.position.set(0.5,0.53,0);g.add(top);
+ g.position.set(FX(a),0.12,LZ(k));g.scale.set(0.001,1,1);g.userData={len};scene.add(g);
+ const cap=glow(col,7,.0);cap.position.set(FX(b),1.2,LZ(k));scene.add(cap);
+ label(10,`${n} <span style="font-weight:400;color:#c3ccd4;font-size:14px">· ${s}</span>`,new V(FX(a),1.4,LZ(k)-2.9),{b:bt,cls:'l'});
+ label(10,`<span class="cond" style="font-size:22px">${a.toFixed(1)}</span>`,new V(FX(a)-0.8,0.9,LZ(k)),{b:bt,cls:'r'});
+ label(10,`<span class="cond" style="font-size:22px">${b.toFixed(1)}</span>`,new V(FX(b)+0.8,0.9,LZ(k)),{b:bt,cls:'l'});
+ return{g,cap,bt,len}});
+const ball=new T.Mesh(new T.SphereGeometry(0.7,20,14),new T.MeshStandardMaterial({color:0x6b3b1e,roughness:.6}));ball.scale.set(1.5,1,1);ball.position.set(FX(34.28),0.8,LZ(4.5));scene.add(ball);
+const lBase=label(10,'<span class="green">Our base case 34.3</span>',new V(FX(34.28),2.6,LZ(4.5)),{b:2,out:3});
+// the share-price train crossing at 30.88
+const fx=FX(30.88);const fTrack=new T.Group();fTrack.rotation.y=-Math.PI/2;fTrack.position.set(fx,0.14,0);scene.add(fTrack);straightTrack(-260,260,0,fTrack);
+const fTrain=makeTrain([12,12,12,12],{stripe:M.redE});const fTG=new T.Group();fTG.rotation.y=-Math.PI/2;fTG.position.set(fx,0.14,0);fTG.add(fTrain);scene.add(fTG);let fHead=-230;trainOnLine(fTrain,fHead,0);
+const fLine=boxM(0.7,0.04,PW10-8,new T.MeshBasicMaterial({color:0xe5463a}),fx,0.16,PZ10);fLine.geometry.translate(0,0,(PW10-8)/2);fLine.position.z=PZ10-(PW10-8)/2;fLine.scale.z=0.001;scene.add(fLine);
+const fHead10=glow(0xfff1c8,12,0);scene.add(fHead10);
+const lPrice=label(10,'<span class="red cond" style="font-size:30px">Share price 30.88</span><small>13 Nov 2026</small>',new V(fx+1.2,1,LZ(5)+5.5),{b:3,cls:'l'});lPrice.hidden=true;
+function laneSet(k,v){const L=lanes[k];L.g.scale.x=Math.max(.001,L.len*v);L.cap.material.opacity=v>.98?.55:0}
+function fieldState(b){lanes.forEach((L,k)=>laneSet(k,b>=L.bt?1:0));ball.visible=b>=2;fHead=b>=3?260:-230;trainOnLine(fTrain,fHead,0);fTG.visible=b===3;fLine.scale.z=b>=3?1:.001;lPrice.hidden=b<3;fHead10.material.opacity=0}
+const fCams=[[new V(FX(26),9,PZ10+36),new V(FX(25),0,LZ(0.5))],[new V(FX(22),8,PZ10+30),new V(FX(25),0,LZ(2.5))],[new V(FX(41),24,PZ10+56),new V(FX(34),0,LZ(3))],[new V(fx+14,3.2,PZ10+50),new V(fx-2,4,PZ10-20)],[new V(FX(35),108,PZ10+66),new V(FX(35),0,PZ10+6)]];
+S.push({o:O(10),who:'Charles · football field',beats:5,arrive:{p:new V(FX(35),46,PZ10+120),t:new V(FX(35),0,PZ10)},sky:[0x162430,0x05080c],
+ notes:['The football field, for real. Each yard line is five francs per share: cheap on the left, rich on the right. First the market itself: the 2026 trading range, 17.93 to 32.40, and the average analyst target, 22.40 in August to 30.33 in November.','Peer multiples, Hannah\'s work: 18 to 28.50 on P/E, about 20 to 32.50 on EV/EBIT.','Our DCF: 25 to 41 across bear and bull, 29 to 42 across discount rates from 8.2 down to 6.2 percent. Our base case, the ball, at 34.3.','And here comes the market: the share-price train crosses the field at 30.88, the price on 13 November.','From the broadcast camera: every method crosses the red line. The rally brought Stadler to about fair value. Only our base case sits a little higher, and only if the margin recovery to 6 percent comes through.'],
+ update(dt){if(fTG.visible){const p=new V(fx,1.4,-(fHead+0.6));fHead10.position.copy(p)}},
+ reset(){fieldState(0);$('fieldTitle').textContent='Six ways to value Stadler';$('fieldSub').textContent='Each yard line = CHF 5 per share. Cheap on the left, rich on the right'},
+ enter(b,inst){const c=fCams[b];$('fieldTitle').textContent=b>=4?'All methods meet around today\'s price':'Six ways to value Stadler';$('fieldSub').textContent=b>=4?'Value ranges by method, CHF per share · red line = share price on 13 Nov':'Each yard line = CHF 5 per share. Cheap on the left, rich on the right';
   if(inst){fieldState(b);setCam(c[0],c[1]);return}
-  poseTo(c[0],c[1],b===0?3200:b===4?4200:b===3?2200:2600,{e:ease,drift:b===4?0:1});
-  FR.forEach((r,k)=>{if(r[5]===b)anim(1500,v=>fRise(k,v),{delay:500+(k%2)*500,e:p=>{const s=1.7;return 1+(s+1)*Math.pow(p-1,3)+s*Math.pow(p-1,2)}})});
-  if(b===2)anim(1400,k=>beacon.scale.y=Math.max(.001,9*k),{delay:1600,e:easeOut});
-  if(b===4)anim(1,()=>{fTG.visible=false;fTrack.visible=false},{delay:2500});if(b===3){fTG.visible=true;anim(5000,k=>{fHead=-170+320*k;trainOnLine(fTrain,fHead,0)},{delay:600,e:p=>p<.75?p/.75*.8:.8+.2*(1-Math.pow(1-(p-.75)/.25,2))});
-   anim(1,()=>{rig.shake=.06},{delay:2400});anim(1,()=>{rig.shake=0},{delay:3600});
-   anim(1,()=>poseTo(new V(fx+30,17,34),new V(fx+2,4,-20),2600,{drift:1}),{delay:3900});anim(1600,k=>{fLaser.scale.z=Math.max(.001,52*k)},{delay:4300,e:easeOut});anim(1,()=>{lPrice.hidden=false},{delay:5200})}}});
+  poseTo(c[0],c[1],b===0?3400:b===4?4600:b===3?2200:2600,{e:ease,drift:b===4?0:1});
+  lanes.forEach((L,k)=>{if(L.bt===b)anim(1800,v=>laneSet(k,v),{delay:600+(k%2)*450,e:p=>1-Math.pow(1-p,3)})});
+  if(b===2){ball.visible=true;ball.position.y=22;anim(1300,k=>{ball.position.y=0.8+21.2*(1-k)*(1-k)+Math.abs(Math.sin(k*Math.PI*3))*(1-k)*3;ball.rotation.z-=0.2},{delay:1500,e:lin})}
+  if(b===3){fTG.visible=true;fHead=-230;anim(400,k=>fHead10.material.opacity=.9*k,{delay:500});anim(6200,k=>{fHead=-230+490*k;trainOnLine(fTrain,fHead,0)},{delay:600,e:p=>p<.6?p/.6*.62:.62+.38*(1-Math.pow(1-(p-.6)/.4,2))});
+   anim(1,()=>poseTo(new V(fx+34,16,PZ10+46),new V(fx,2,PZ10-10),2800,{drift:1}),{delay:3600});anim(1800,k=>fLine.scale.z=Math.max(.001,k),{delay:2400,e:easeOut});anim(1,()=>{lPrice.hidden=false},{delay:3800})}
+  if(b===4)anim(1,()=>{fTG.visible=false;fHead10.material.opacity=0},{delay:2000})}});
 
 /* ---------- 11 verdict board ---------- */
 station(O(11));
@@ -1689,6 +1747,35 @@ S.push({o:0,who:'',light:true,beats:2,arrive:{p:new V(26,10,40),t:new V(0,3,-15)
 S[1].chap=['01', 'The question', 'Is the 2026 rally justified?'];S[2].chap=['02', 'The share price', 'What happened in 2026?'];S[3].chap=['03', 'The drivers', 'More profit, or more trust?'];S[4].chap=['04', 'Operations', 'Can Stadler deliver what it builds?'];S[5].chap=['05', 'Cash', 'Why does cash swing so much?'];S[6].chap=['06', 'Peers', 'How fast is Stadler growing?'];S[7].chap=['07', 'DCF valuation', 'What is Stadler worth?'];S[8].chap=['08', 'Reverse DCF', 'What does the price assume?'];S[9].chap=['09', 'Before and after H1', 'What changed on 26 August?'];S[10].chap=['10', 'Football field', 'All methods side by side'];S[11].chap=['11', 'Verdict', 'Does the rise make financial sense?'];S[12].chap=['', 'Thank you', ''];
 S[1].tr='rail';S[2].tr='crane';S[3].tr='dive';S[4].tr='orbit';S[5].tr='whip';S[6].tr='rail';S[7].tr='crane';S[8].tr='dive';S[9].tr='orbit';S[10].tr='crane';S[11].tr='whip';S[12].tr='dive';
 S[2].sky=[2367546,460815];S[4].sky=[2761238,461068];S[6].sky=[1517112,329999];S[10].sky=[1451056,329740];S[11].sky=[3418399,526862];
+S[10].fogD=0.0014;S[5].fogD=0.0024;
+/* ---------- generative soundtrack ---------- */
+window.AUD=(()=>{let ctx=null,master=null,musicBus=null,sfx=null,rev=null,dly=null,on=false,muted=false,timer=null,nextT=0,step=0;
+ const BPM=72,SPB=60/BPM,mtof=m=>440*Math.pow(2,(m-69)/12);
+ const CH=[[57,60,64,69],[53,57,60,65],[48,55,60,64],[55,59,62,67],[57,60,64,71],[53,57,60,64],[50,57,62,65],[52,56,59,64]];
+ function init(){if(ctx)return;const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;ctx=new AC();master=ctx.createGain();master.gain.value=muted?0:1;master.connect(ctx.destination);
+  const comp=ctx.createDynamicsCompressor();comp.threshold.value=-18;comp.ratio.value=3;comp.connect(master);
+  musicBus=ctx.createGain();musicBus.gain.value=0;musicBus.connect(comp);sfx=ctx.createGain();sfx.gain.value=.5;sfx.connect(comp);
+  rev=ctx.createConvolver();const L=ctx.sampleRate*3.2,ir=ctx.createBuffer(2,L,ctx.sampleRate);for(let c=0;c<2;c++){const d=ir.getChannelData(c);for(let i=0;i<L;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/L,2.6)}rev.buffer=ir;const rg=ctx.createGain();rg.gain.value=.55;rev.connect(rg);rg.connect(comp);
+  dly=ctx.createDelay(2);dly.delayTime.value=SPB*0.75;const fb=ctx.createGain();fb.gain.value=.33;const df=ctx.createBiquadFilter();df.type='lowpass';df.frequency.value=2200;dly.connect(df);df.connect(fb);fb.connect(dly);df.connect(musicBus);df.connect(rev)}
+ function pad(t,notes,dur){notes.forEach((n,i)=>{[-6,0,7].forEach(det=>{const o=ctx.createOscillator();o.type='sawtooth';o.frequency.value=mtof(n);o.detune.value=det;const f=ctx.createBiquadFilter();f.type='lowpass';f.frequency.setValueAtTime(500,t);f.frequency.linearRampToValueAtTime(1100,t+dur*.5);f.frequency.linearRampToValueAtTime(600,t+dur);f.Q.value=.6;
+   const g=ctx.createGain();g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.022,t+1.6);g.gain.setValueAtTime(.022,t+dur-1.2);g.gain.linearRampToValueAtTime(0,t+dur+1.4);o.connect(f);f.connect(g);g.connect(musicBus);g.connect(rev);o.start(t);o.stop(t+dur+1.6)})})}
+ function bass(t,n,dur){const o=ctx.createOscillator();o.type='sine';o.frequency.value=mtof(n-24);const g=ctx.createGain();g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.16,t+.4);g.gain.setValueAtTime(.16,t+dur-.6);g.gain.linearRampToValueAtTime(0,t+dur+.3);o.connect(g);g.connect(musicBus);o.start(t);o.stop(t+dur+.4)}
+ function pluck(t,n,v=.05){const o=ctx.createOscillator();o.type='triangle';o.frequency.value=mtof(n+12);const g=ctx.createGain();g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.01);g.gain.exponentialRampToValueAtTime(.0005,t+1.1);o.connect(g);g.connect(musicBus);g.connect(dly);o.start(t);o.stop(t+1.2)}
+ function clack(t,v){const L=ctx.sampleRate*.05,b=ctx.createBuffer(1,L,ctx.sampleRate),d=b.getChannelData(0);for(let i=0;i<L;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/L,6);const s=ctx.createBufferSource();s.buffer=b;const f=ctx.createBiquadFilter();f.type='bandpass';f.frequency.value=1800;f.Q.value=2.5;const g=ctx.createGain();g.gain.value=v;s.connect(f);f.connect(g);g.connect(musicBus);s.start(t)}
+ function sched(){while(nextT<ctx.currentTime+0.6){const bar=Math.floor(step/8),ch=CH[bar%CH.length],t=nextT,s8=step%8;
+   if(s8===0){pad(t,ch,SPB*4);bass(t,ch[0],SPB*4)}
+   const arp=[0,2,1,3,2,1,3,2];if(bar>=2&&(s8%2===0||Math.random()<.35))pluck(t,ch[arp[s8]],s8%2?.028:.045);
+   if(bar>=4){if(s8===0||s8===1||s8===4||s8===5)clack(t,s8%4?.05:.08)}
+   step++;nextT+=SPB/2}}
+ function start(){init();if(!ctx||on)return;ctx.resume&&ctx.resume();on=true;nextT=ctx.currentTime+0.05;step=0;musicBus.gain.cancelScheduledValues(ctx.currentTime);musicBus.gain.setValueAtTime(0,ctx.currentTime);musicBus.gain.linearRampToValueAtTime(.42,ctx.currentTime+5);timer=setInterval(sched,120);sched()}
+ function impact(){init();if(!ctx)return;ctx.resume&&ctx.resume();const t=ctx.currentTime;const o=ctx.createOscillator();o.type='sine';o.frequency.setValueAtTime(120,t);o.frequency.exponentialRampToValueAtTime(32,t+1.4);const g=ctx.createGain();g.gain.setValueAtTime(.9,t);g.gain.exponentialRampToValueAtTime(.001,t+1.8);o.connect(g);g.connect(sfx);o.start(t);o.stop(t+1.9);
+  const L=ctx.sampleRate*1.6,b=ctx.createBuffer(1,L,ctx.sampleRate),d=b.getChannelData(0);for(let i=0;i<L;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/L,3);const s=ctx.createBufferSource();s.buffer=b;const f=ctx.createBiquadFilter();f.type='lowpass';f.frequency.setValueAtTime(5000,t);f.frequency.exponentialRampToValueAtTime(300,t+1.5);const g2=ctx.createGain();g2.gain.value=.35;s.connect(f);f.connect(g2);g2.connect(sfx);g2.connect(rev);s.start(t)}
+ function whoosh(dur=3){if(!ctx||!on)return;const t=ctx.currentTime,L=Math.floor(ctx.sampleRate*dur),b=ctx.createBuffer(1,L,ctx.sampleRate),d=b.getChannelData(0);for(let i=0;i<L;i++)d[i]=Math.random()*2-1;const s=ctx.createBufferSource();s.buffer=b;const f=ctx.createBiquadFilter();f.type='bandpass';f.Q.value=1.2;f.frequency.setValueAtTime(300,t);f.frequency.exponentialRampToValueAtTime(1600,t+dur*.45);f.frequency.exponentialRampToValueAtTime(250,t+dur);const g=ctx.createGain();g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.09,t+dur*.45);g.gain.linearRampToValueAtTime(0,t+dur);s.connect(f);f.connect(g);g.connect(sfx);g.connect(rev);s.start(t)}
+ function toggle(){muted=!muted;if(master)master.gain.setTargetAtTime(muted?0:1,ctx.currentTime,.3);return muted}
+ return{init,start,impact,whoosh,toggle,get on(){return on}}})();
+addEventListener('keydown',e=>{if(e.key==='m'||e.key==='M'){const m=AUD.toggle();const h=$('help');if(h){h.textContent=m?'music off · M to turn on':'music on · M to mute';h.style.opacity=1;setTimeout(()=>h.style.opacity='',1600)}}},true);
+['keydown','pointerdown'].forEach(ev=>addEventListener(ev,()=>{AUD.init();if(cur&&cur.s>0&&!AUD.on)AUD.start()},{once:false,passive:true}));
+
 
 /* ======================= ENGINE ======================= */
 let cur={s:0,b:0},flying=false;
@@ -1707,7 +1794,7 @@ function goScene(n,forward,beat){setSkyT(arguments[0]);flush();const from=cur.s;
  flying=true;showPanel(-1);$('readout').style.opacity=0;S[n].reset&&S[n].reset();
  {const C=$('chap'),c=S[n].chap||['','',''];C.querySelector('.n').textContent=c[0]?c[0]+' / 11':'';C.querySelector('.t').textContent=c[1];C.querySelector('.q').textContent=c[2];C.classList.remove('on');void C.offsetWidth;setTimeout(()=>C.classList.add('on'),400)}
  fly(S[from].o,S[n].o,S[n].arrive,S[n].tr||'rail').then(()=>{flying=false;cur={s:n,b:0};showPanel(n);$('hud').classList.toggle('light',!!S[n].light);enterBeat(false)})}
-function fly(ox,nx,A,st='rail'){const dir=nx>=ox?1:-1,p0=camera.position.clone(),t0=rig.tgt.clone(),far=Math.abs(nx-ox)>300;rig.mode='fly';rig.follow=null;rig.drift=0;
+function fly(ox,nx,A,st='rail'){AUD.whoosh(st==='whip'?2.4:st==='dive'?4:4.6);const dir=nx>=ox?1:-1,p0=camera.position.clone(),t0=rig.tgt.clone(),far=Math.abs(nx-ox)>300;rig.mode='fly';rig.follow=null;rig.drift=0;
  const C=$('chap'),F=$('fade'),cv=renderer.domElement;const sm=x=>x*x*(3-2*x),cl=x=>Math.max(0,Math.min(1,x));
  const lbox=k=>{const lb=Math.sin(Math.PI*Math.min(1,k*1.05))*64;$('lbT').style.height=$('lbB').style.height=lb+'px'};
  const done=()=>{C.style.opacity=0;C.classList.remove('on');F.style.opacity=0;cv.style.filter='';$('lbT').style.height=$('lbB').style.height='0px';rig.mode='pose';rig.pos.copy(A.p);rig.tgt.copy(A.t)};
@@ -1742,7 +1829,9 @@ function renderNotes(){const n=$('notes');n.innerHTML='';const sm=document.creat
 
 /* loop */
 let last=performance.now(),TIME=0;
-function loop(now){const dt=Math.min(0.05,(now-last)/1000);last=now;NOW=now;TIME+=dt;tickAnims();if(window.__skyU){const k=1-Math.pow(0.25,dt);__skyU.a.value.lerp(skyT[0],k);__skyU.b.value.lerp(skyT[1],k);if(scene.fog)scene.fog.color.copy(__skyU.a.value).multiplyScalar(.58)}
+skyGroup.traverse(o=>{if(o.isMesh||o.isPoints)o.renderOrder=-10});
+let fpsAcc=0,fpsN=0,fpsT=0;window.__q=1;function adapt(dt){fpsAcc+=dt;fpsN++;if(fpsAcc>=1){const fps=fpsN/fpsAcc;fpsAcc=0;fpsN=0;let q=__q;if(fps<50&&q>0.55)q=Math.max(0.55,q-0.15);else if(fps>58&&q<1)q=Math.min(1,q+0.05);if(q!==__q){__q=q;fit()}window.__noBloom=fps<34&&__q<=0.56}}
+function loop(now){const dt=Math.min(0.05,(now-last)/1000);last=now;adapt(dt);NOW=now;TIME+=dt;tickAnims();if(window.__skyU){const k=1-Math.pow(0.25,dt);__skyU.a.value.lerp(skyT[0],k);__skyU.b.value.lerp(skyT[1],k);if(scene.fog){scene.fog.color.copy(__skyU.a.value).multiplyScalar(.58);const fd=(S[cur.s]&&S[cur.s].fogD)||0.0034;scene.fog.density+=(fd-scene.fog.density)*k}}
  S.forEach((s,i)=>{if(s.update&&(i===cur.s||i===0||i===12))s.update(dt)});
  let p=rig.pos,t=rig.tgt;
  if(rig.mode==='follow'&&rig.follow){const[fp,ft]=rig.follow();rig.pos.lerp(fp,rig.smooth);rig.tgt.lerp(ft,rig.smooth)}
@@ -1751,7 +1840,7 @@ function loop(now){const dt=Math.min(0.05,(now-last)/1000);last=now;NOW=now;TIME
  if(rig.shake){camera.position.x+=(Math.random()-.5)*rig.shake;camera.position.y+=(Math.random()-.5)*rig.shake}
  let bk=1;if(cur.s===0||cur.s===12){bk=Math.min(1,camera.position.distanceTo(FILL.p)/12)}if(window.__bloom)__bloom.strength=0.55*bk;$("hud").style.opacity=bk<0.6?0:1;$("vig").style.opacity=bk<0.6?0:1;
  camera.lookAt(rig.tgt);skyGroup.position.set(camera.position.x,0,camera.position.z);
- (composer&&bk>0.02)?composer.render():renderer.render(scene,camera);updLabels();requestAnimationFrame(loop)}
+ (composer&&bk>0.02&&!window.__noBloom)?composer.render():renderer.render(scene,camera);updLabels();requestAnimationFrame(loop)}
 
 /* input */
 addEventListener('keydown',e=>{const k=e.key;if(['ArrowRight',' ','PageDown','Enter'].includes(k)){e.preventDefault();next()}else if(['ArrowLeft','PageUp','Backspace'].includes(k)){e.preventDefault();prev()}
@@ -1764,7 +1853,7 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{board1.dr
 
 /* start */
 {const m=/^#scene-(\d+)-(\d+)$/.exec(location.hash);let s0=0,b0=0;if(m){s0=Math.min(S.length-1,+m[1]);b0=Math.min(S[s0].beats-1,+m[2])}
- cur={s:s0,b:b0};setSkyT(s0);if(window.__skyU){__skyU.a.value.copy(skyT[0]);__skyU.b.value.copy(skyT[1])}S.forEach(s=>s.reset&&s.reset());showPanel(s0);$('hud').classList.toggle('light',!!S[s0].light);enterBeat(true);requestAnimationFrame(loop)}
+ cur={s:s0,b:b0};setSkyT(s0);if(window.__skyU){__skyU.a.value.copy(skyT[0]);__skyU.b.value.copy(skyT[1])}S.forEach(s=>s.reset&&s.reset());showPanel(s0);$('hud').classList.toggle('light',!!S[s0].light);enterBeat(true);try{renderer.compile(scene,camera)}catch(e){}requestAnimationFrame(loop)}
 }
 }
 </script>
